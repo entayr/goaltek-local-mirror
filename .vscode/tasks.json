@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ESLint: watch",
+      "type": "shell",
+      "command": "npm run lint:watch",
+      "problemMatcher": ["$eslint-stylish"],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

@@ -1,5 +1,13 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+html,
+body {
+  font-family: "woodmart-font", "Open Sans", sans-serif;
+}
+
+@import "tailwindcss";
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -23,4 +31,79 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+/* Контейнер как у темы */
+.container {
+  max-width: var(--wd-container-w);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+/* Верхняя жёлтая полоса */
+.whb-top-bar {
+  background-color: #fdd100;
+}
+
+/* Генеральная полоса хедера поверх героя — делаем прозрачной */
+.whb-general-header {
+  background: transparent;
+}
+
+/* Стили текста пунктов меню как у Woodmart */
+.wd-header-main-nav .woodmart-nav-link .nav-link-text {
+  font-family: var(--wd-header-el-font);
+  font-weight: var(--wd-header-el-font-weight);
+  text-transform: var(--wd-header-el-transform);
+  font-size: var(--wd-header-el-font-size);
+  letter-spacing: 0.02em;
+}
+
+/* Кнопка Contact Us (цвета и hover из переменных) */
+.btn.btn-style-default {
+  background-color: var(--btn-default-bgcolor);
+  color: var(--btn-default-color);
+  border-radius: 35px; /* у оригинала скруглённая */
+  padding: 8px 18px;
+}
+.btn.btn-style-default:hover {
+  background-color: var(--btn-default-bgcolor-hover);
+  color: var(--btn-default-color-hover);
+}
+/* === NAV: регистр и толщина === */
+.menu.wd-nav.wd-nav-main .woodmart-nav-link .nav-link-text {
+  text-transform: uppercase; /* ВСЕ ЗАГЛАВНЫЕ */
+  font-weight: 400; /* тоньше, ближе к оригиналу */
+  letter-spacing: 0.02em; /* лёгкий кернинг как у темы */
+}
+
+/* Вертикальное выравнивание и высота полосы */
+.whb-row.whb-general-header .wd-header-main-nav .wd-nav-main > li > a.woodmart-nav-link {
+  line-height: 70px; /* такая же «высота» кликабельной зоны */
+  padding: 0 18px; /* отступы слева/справа */
+}
+
+/* Убрать «квадратики» после названий (на случай, если это лишние маркеры) */
+.wd-nav-main li {
+  list-style: none;
+}
+.wd-nav-main li::marker {
+  content: none;
+}
+/* === CONTACT US button как в теме === */
+.whb-col-right .wd-button-wrapper .btn {
+  background-color: #fdd100; /* жёлтая заливка */
+  color: #333; /* тёмный текст */
+  border-radius: 9999px; /* круглая форма (pill) */
+  padding: 10px 20px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.whb-col-right .wd-button-wrapper .btn:hover {
+  background-color: #000; /* чёрная при ховере */
+  color: #fff; /* белый текст при ховере */
 }

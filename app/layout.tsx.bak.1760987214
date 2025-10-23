@@ -1,0 +1,277 @@
+// /Users/entayr/goaltek-local/frontend/app/layout.tsx
+import type { Metadata } from "next";
+import Script from "next/script";
+import "./globals.css";
+
+import Header from "@/components/site/Header";
+import Footer from "@/components/site/Footer";
+
+export const metadata: Metadata = {
+  title: "Goaltek — preview",
+  description: "Скелет сайта для переноса с WordPress",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        {/* ---- ШРИФТЫ / ПРЕФЕТЧ ---- */}
+        <link rel="dns-prefetch" href="//goaltek.cn" />
+        <link rel="preconnect" href="https://goaltek.cn" crossOrigin="" />
+
+        {/* Woodmart icon font (локально) */}
+        <link
+          rel="preload"
+          as="font"
+          href="/https_/goaltek.cn/wp-content/themes/woodmart/fonts/woodmart-font-2-400.woff2"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        {/* RevSlider icons (локально) */}
+        <link
+          rel="preload"
+          as="font"
+          href="/https_/goaltek.cn/wp-content/plugins/revslider/sr6/assets/fonts/revicons/revicons.woff"
+          type="font/woff"
+          crossOrigin="anonymous"
+        />
+
+        {/* ---- ОСНОВНЫЕ СТИЛИ ТЕМЫ (Woodmart + Litespeed) — порядок важен ---- */}
+        {/* Базовый Woodmart */}
+        <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/themes/woodmart/style.css" />
+        {/* Части шапки/навигации/кнопок Woodmart */}
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/themes/woodmart/css/parts/header.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/themes/woodmart/css/parts/navigation.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/themes/woodmart/css/parts/buttons.min.css"
+        />
+
+        {/* Litespeed CSS (тот же набор, что ты уже подключал) */}
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/litespeed/css/190fb4ebe5c262b3f3a6024fe785deec.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/litespeed/css/76bb8241697f6a2711dad83e438893b0.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/litespeed/css/8e4b845f0634a85e5b46bc34d915d61d.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/litespeed/css/5b3e074180c1b3648d5888b2fb8cb986.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/litespeed/css/38ce33f07dd9c1fe86705a277d138aad.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/litespeed/css/1df2a2fcb6958a21863f36f0c4449398.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/litespeed/css/b3c736b2e0cf6e8268ffa788347d289c.css"
+        />
+
+        {/* ---- MIN-набор Elementor (CSS) — до overrides, чтобы инициализация была корректной ---- */}
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/plugins/elementor/assets/lib/swiper/css/swiper.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/plugins/elementor/assets/css/frontend.min.css"
+        />
+
+        <link rel="stylesheet" href="/vendor/swiper/swiper-bundle.min.css" />
+
+        {/* ---- ТВОИ ПРАВКИ (должны идти ПОСЛЕ всего внешнего CSS) ----
+             ФАЙЛ ДОЛЖЕН ЛЕЖАТЬ ЗДЕСЬ: /Users/entayr/goaltek-local/frontend/public/styles/overrides.css
+             (мы сознательно подключаем из /styles/overrides.css, а не /app/styles)
+        */}
+        <link rel="stylesheet" href="/styles/overrides.css" />
+
+        {/* ---- СТАБ elementorFrontendConfig (исчезает ReferenceError) — до js-скриптов elementor ---- */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.elementorFrontendConfig = window.elementorFrontendConfig || {
+                isEditMode: false,
+                environmentMode: { edit: false, wpPreview: false, is_script_debug: false },
+                i18n: {},
+                urls: {},
+                settings: {},
+                kit: {},
+              };
+            `,
+          }}
+        />
+
+        {/* ---- JS: порядок критичен. Всё ставим beforeInteractive, чтобы соблюсти зависимость ---- */}
+        {/* jQuery — обязан быть раньше всего остального */}
+        <Script
+          src="/https_/goaltek.cn/wp-includes/js/jquery/jquery.min.js"
+          strategy="beforeInteractive"
+        />
+        <script src="/https_/goaltek.cn/elementor-stub.js" defer></script>
+        {/* Бандлы Elementor */}
+        <Script
+          src="/https_/goaltek.cn/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js"
+          strategy="beforeInteractive"
+        />
+        <Script
+          src="/https_/goaltek.cn/wp-content/plugins/elementor/assets/js/frontend-modules.min.js"
+          strategy="beforeInteractive"
+        />
+        <Script
+          src="/https_/goaltek.cn/wp-content/plugins/elementor/assets/lib/waypoints/waypoints.min.js"
+          strategy="beforeInteractive"
+        />
+        <Script
+          src="/https_/goaltek.cn/wp-content/plugins/elementor/assets/lib/swiper/js/swiper.min.js"
+          strategy="beforeInteractive"
+        />
+        <Script
+          src="/https_/goaltek.cn/wp-content/plugins/elementor/assets/js/frontend.min.js"
+          strategy="beforeInteractive"
+        />
+
+        <Script src="/vendor/swiper/swiper-bundle.min.js" strategy="afterInteractive" />
+        <Script src="/scripts/mock-hero.js" strategy="afterInteractive" />
+
+        {/* (при необходимости сюда же можно добавить instant_click, litespeed js-бандл и т.п.) */}
+        <link rel="stylesheet" href="/vendor/swiper/swiper.min.css" />
+  <link rel="stylesheet" href="/styles/overrides.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/17a8a43684c6bb0546fe849ac00ed854.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/f9b4dbba608e39bf0a3236284feafff1.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/924a7447722bbdaa7aca874cd070abe2.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/8f56bd58f14cd07447831fe8f9a2304e.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/878021eaaad80a31ad0c82e000dd4536.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/4fdce8322da11945d8aa13a38b992be0.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/3b55f852fd55413eeca1a8a477139c0a.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/e27049f2de81fc9fe63e3d61d95df7d1.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/4abc1870b648cdc3ef3866155a46935a.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/eff700722da37719038e5d6d9d3e139c.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/b16c20194eb2075996cc2f4df0ccc8b7.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/ab295c2bae406b082b53aae2d49534b0.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/370a4ecb5a3fe7a6ef516cff39752cfe.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/fdee7fda645e4d43333f3920fc3c39c9.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/b493d8c276781dbcbb2489d7d515b6ef.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/0100179bad3897fe0a46cc5765ae67a0.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/66ea6cb2d94687e70eabcaae1aed69aa.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/02377c6d49ab97960ee6d73a010f77f3.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/893c3de6d987939c17fd9291ca61d687.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/d129bfbd02ea208e74e36ef270dce81c.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/32af439b0edac586c48fdb481e45bf27.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/f967bd599362ea5e9752f3265e9a164b.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/40333ab4f2052bb096852e8270431407.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/203197ca88d06cc8d1028e223fb20b21.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/8f046331d5fac03eb0b7f189884714fa.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/8e69ebb5a41b6ae2cfaa842088da169d.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/9279998123059df4948724ff34f3a091.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/1544da384220cec40062e32dad96360b.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/8b3e4548afcbd473b38c44d2d26aa85e.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/969ead782300f2b994f2bb845ec2caa4.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/1418f5e1ee75b43df196e128860000ac.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/bd692d5d8bae16c85fab3141535fc2e1.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/98cd0db0f529c2fc70456f628da2ef81.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/5a0b26379a5f3bcf30f9dfdbd5a11a73.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/992a9177969c75fb40f77c4e0b4840c9.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/fdae8e40fbf90ddfd81124923c1d836c.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/f32f01e674d2acad44fddf60c5149fa8.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/f4696d85618c3d3a43a1524f7756e083.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/8671ee81098e8f3b7ec5779c091e75f7.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/e52c57791a99f386d6da33974fe32ffb.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/cafd2cf588b3203f535172da46a8a6ac.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/1717b7fca9cc9ed50302d290c2d54137.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/5295aadd132053c0efc3589e5249d24b.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/36738e365bf4dd0beeec7ebe8b5b75c1.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/ccfdc55b50d8ad51eaa7c4473f55558d.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/4150f1a53deb77db50f79864b38c4949.css" />
+  <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/3ef27344edf77a84f20b2b47c8a09aa2.css" />
+  <script src="/scripts/elementor-shim.js" defer></script>
+    undefined
+
+      <body>
+        <Header />
+        <main id="page" className="min-h-[60vh]">
+          {children}
+        </main>
+        <Footer />
+        <div id="backToTop"></div>
+        <Script src="/scripts/header-mini.js" strategy="afterInteractive" />
+        <script src="/scripts/ui-fixes.js" defer></script>
+  <script src="/vendor/swiper/swiper.min.js" defer></script>
+  <script src="/scripts/ui-fixes.js" defer></script>
+  <script src="/scripts/hero-swiper.js" defer></script>
+  <script src="/https_/goaltek.cn/s/player/27422632/www-widgetapi.vflset/www-widgetapi.js" defer></script>
+  <script src="/https_/goaltek.cn/gtag/js" defer></script>
+  <script src="/https_/goaltek.cn/iframe_api" defer></script>
+  <script src="/https_/goaltek.cn/recaptcha/releases/KmpMK968ITgSdSG_2lbUmd1o/recaptcha__ru.js" defer></script>
+  <script src="/https_/goaltek.cn/gtm.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/2f67002fed375e9c957d866aa91c145c.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/867db058ce8bdc8b12500961229a3638.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/6be372c0c63522f2aa3c48a88237293c.js" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,ZnVuY3Rpb24gc2V0UkVWU3RhcnRTaXplKGUpe3dpbmRvdy5SU0lXPXdpbmRvdy5SU0lXPT09dW5kZWZpbmVkP3dpbmRvdy5pbm5lcldpZHRoOndpbmRvdy5SU0lXO3dpbmRvdy5SU0lIPXdpbmRvdy5SU0lIPT09dW5kZWZpbmVkP3dpbmRvdy5pbm5lckhlaWdodDp3aW5kb3cuUlNJSDt0cnl7dmFyIHB3PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGUuYykucGFyZW50Tm9kZS5vZmZzZXRXaWR0aCxuZXdoO3B3PXB3PT09MHx8aXNOYU4ocHcpfHwoZS5sPT0iZnVsbHdpZHRoInx8ZS5sYXlvdXQ9PSJmdWxsd2lkdGgiKT93aW5kb3cuUlNJVzpwdztlLnRhYnc9ZS50YWJ3PT09dW5kZWZpbmVkPzA6cGFyc2VJbnQoZS50YWJ3KTtlLnRodW1idz1lLnRodW1idz09PXVuZGVmaW5lZD8wOnBhcnNlSW50KGUudGh1bWJ3KTtlLnRhYmg9ZS50YWJoPT09dW5kZWZpbmVkPzA6cGFyc2VJbnQoZS50YWJoKTtlLnRodW1iaD1lLnRodW1iaD09PXVuZGVmaW5lZD8wOnBhcnNlSW50KGUudGh1bWJoKTtlLnRhYmhpZGU9ZS50YWJoaWRlPT09dW5kZWZpbmVkPzA6cGFyc2VJbnQoZS50YWJoaWRlKTtlLnRodW1iaGlkZT1lLnRodW1iaGlkZT09PXVuZGVmaW5lZD8wOnBhcnNlSW50KGUudGh1bWJoaWRlKTtlLm1oPWUubWg9PT11bmRlZmluZWR8fGUubWg9PSIifHxlLm1oPT09ImF1dG8iPzA6cGFyc2VJbnQoZS5taCwwKTtpZihlLmxheW91dD09PSJmdWxsc2NyZWVuInx8ZS5sPT09ImZ1bGxzY3JlZW4iKQpuZXdoPU1hdGgubWF4KGUubWgsd2luZG93LlJTSUgpO2Vsc2V7ZS5ndz1BcnJheS5pc0FycmF5KGUuZ3cpP2UuZ3c6W2UuZ3ddO2Zvcih2YXIgaSBpbiBlLnJsKWlmKGUuZ3dbaV09PT11bmRlZmluZWR8fGUuZ3dbaV09PT0wKWUuZ3dbaV09ZS5nd1tpLTFdO2UuZ2g9ZS5lbD09PXVuZGVmaW5lZHx8ZS5lbD09PSIifHwoQXJyYXkuaXNBcnJheShlLmVsKSYmZS5lbC5sZW5ndGg9PTApP2UuZ2g6ZS5lbDtlLmdoPUFycmF5LmlzQXJyYXkoZS5naCk/ZS5naDpbZS5naF07Zm9yKHZhciBpIGluIGUucmwpaWYoZS5naFtpXT09PXVuZGVmaW5lZHx8ZS5naFtpXT09PTApZS5naFtpXT1lLmdoW2ktMV07dmFyIG5sPW5ldyBBcnJheShlLnJsLmxlbmd0aCksaXg9MCxzbDtlLnRhYnc9ZS50YWJoaWRlPj1wdz8wOmUudGFidztlLnRodW1idz1lLnRodW1iaGlkZT49cHc/MDplLnRodW1idztlLnRhYmg9ZS50YWJoaWRlPj1wdz8wOmUudGFiaDtlLnRodW1iaD1lLnRodW1iaGlkZT49cHc/MDplLnRodW1iaDtmb3IodmFyIGkgaW4gZS5ybClubFtpXT1lLnJsW2ldPHdpbmRvdy5SU0lXPzA6ZS5ybFtpXTtzbD1ubFswXTtmb3IodmFyIGkgaW4gbmwpaWYoc2w+bmxbaV0mJm5sW2ldPjApe3NsPW5sW2ldO2l4PWl9CnZhciBtPXB3PihlLmd3W2l4XStlLnRhYncrZS50aHVtYncpPzE6KHB3LShlLnRhYncrZS50aHVtYncpKS8oZS5nd1tpeF0pO25ld2g9KGUuZ2hbaXhdKm0pKyhlLnRhYmgrZS50aHVtYmgpfQp2YXIgZWw9ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoZS5jKTtpZihlbCE9PW51bGwmJmVsKWVsLnN0eWxlLmhlaWdodD1uZXdoKyJweCI7ZWw9ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoZS5jKyJfd3JhcHBlciIpO2lmKGVsIT09bnVsbCYmZWwpe2VsLnN0eWxlLmhlaWdodD1uZXdoKyJweCI7ZWwuc3R5bGUuZGlzcGxheT0iYmxvY2sifX1jYXRjaChlKXtjb25zb2xlLmxvZygiRmFpbHVyZSBhdCBQcmVzaXplIG9mIFNsaWRlcjoiK2UpfX0=" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,c2V0UkVWU3RhcnRTaXplKHtjOid3b29kbWFydC1zbGlkZXItaGFyZHdhcmUnLHJsOlsxMjQwLDEyNDAsNzc4LDQ4MF0sZWw6WzkwMCw5MDAsNjAwLDYwMF0sZ3c6WzEyNDAsMTI0MCw3NzgsNDgwXSxnaDpbOTAwLDkwMCw2MDAsNjAwXSx0eXBlOidzdGFuZGFyZCcsanVzdGlmeTonJyxsYXlvdXQ6J2Z1bGxzY3JlZW4nLG9mZnNldENvbnRhaW5lcjonJyxvZmZzZXQ6JycsbWg6IjAifSk7aWYod2luZG93LlJTX01PRFVMRVMhPT11bmRlZmluZWQmJndpbmRvdy5SU19NT0RVTEVTLm1vZHVsZXMhPT11bmRlZmluZWQmJndpbmRvdy5SU19NT0RVTEVTLm1vZHVsZXMud29vZG1hcnRzbGlkZXJoYXJkd2FyZSE9PXVuZGVmaW5lZCl7d2luZG93LlJTX01PRFVMRVMubW9kdWxlcy53b29kbWFydHNsaWRlcmhhcmR3YXJlLm9uY2U9ITE7d2luZG93LnJldmFwaTE9dW5kZWZpbmVkO2lmKHdpbmRvdy5SU19NT0RVTEVTLmNoZWNrTWluaW1hbCE9PXVuZGVmaW5lZCl3aW5kb3cuUlNfTU9EVUxFUy5jaGVja01pbmltYWwoKX0=" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,d2luZG93LlJTX01PRFVMRVM9d2luZG93LlJTX01PRFVMRVN8fHt9O3dpbmRvdy5SU19NT0RVTEVTLm1vZHVsZXM9d2luZG93LlJTX01PRFVMRVMubW9kdWxlc3x8e307d2luZG93LlJTX01PRFVMRVMud2FpdGluZz13aW5kb3cuUlNfTU9EVUxFUy53YWl0aW5nfHxbXTt3aW5kb3cuUlNfTU9EVUxFUy5kZWZlcmVkPSEwO3dpbmRvdy5SU19NT0RVTEVTLm1vZHVsZVdhaXRpbmc9d2luZG93LlJTX01PRFVMRVMubW9kdWxlV2FpdGluZ3x8e307d2luZG93LlJTX01PRFVMRVMudHlwZT0nY29tcGlsZWQn" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,Y29uc3QgbGF6eWxvYWRSdW5PYnNlcnZlcj0oKT0+e2NvbnN0IGxhenlsb2FkQmFja2dyb3VuZHM9ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChgLmUtY29uLmUtcGFyZW50Om5vdCguZS1sYXp5bG9hZGVkKWApO2NvbnN0IGxhenlsb2FkQmFja2dyb3VuZE9ic2VydmVyPW5ldyBJbnRlcnNlY3Rpb25PYnNlcnZlcigoZW50cmllcyk9PntlbnRyaWVzLmZvckVhY2goKGVudHJ5KT0+e2lmKGVudHJ5LmlzSW50ZXJzZWN0aW5nKXtsZXQgbGF6eWxvYWRCYWNrZ3JvdW5kPWVudHJ5LnRhcmdldDtpZihsYXp5bG9hZEJhY2tncm91bmQpe2xhenlsb2FkQmFja2dyb3VuZC5jbGFzc0xpc3QuYWRkKCdlLWxhenlsb2FkZWQnKX0KbGF6eWxvYWRCYWNrZ3JvdW5kT2JzZXJ2ZXIudW5vYnNlcnZlKGVudHJ5LnRhcmdldCl9fSl9LHtyb290TWFyZ2luOicyMDBweCAwcHggMjAwcHggMHB4J30pO2xhenlsb2FkQmFja2dyb3VuZHMuZm9yRWFjaCgobGF6eWxvYWRCYWNrZ3JvdW5kKT0+e2xhenlsb2FkQmFja2dyb3VuZE9ic2VydmVyLm9ic2VydmUobGF6eWxvYWRCYWNrZ3JvdW5kKX0pfTtjb25zdCBldmVudHM9WydET01Db250ZW50TG9hZGVkJywnZWxlbWVudG9yL2xhenlsb2FkL29ic2VydmUnLF07ZXZlbnRzLmZvckVhY2goKGV2ZW50KT0+e2RvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoZXZlbnQsbGF6eWxvYWRSdW5PYnNlcnZlcil9KQ==" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/bae9c267e34f3cfbbfeeba7ca55ac3cb.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/39493fd31194accc86329db66e4eb5dc.js" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,d3AuaTE4bi5zZXRMb2NhbGVEYXRhKHsndGV4dCBkaXJlY3Rpb25cdTAwMDRsdHInOlsnbHRyJ119KQ==" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/c46f5cee9032da35d8967f5da337706b.js" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,KGZ1bmN0aW9uKGRvbWFpbix0cmFuc2xhdGlvbnMpe3ZhciBsb2NhbGVEYXRhPXRyYW5zbGF0aW9ucy5sb2NhbGVfZGF0YVtkb21haW5dfHx0cmFuc2xhdGlvbnMubG9jYWxlX2RhdGEubWVzc2FnZXM7bG9jYWxlRGF0YVsiIl0uZG9tYWluPWRvbWFpbjt3cC5pMThuLnNldExvY2FsZURhdGEobG9jYWxlRGF0YSxkb21haW4pfSkoImNvbnRhY3QtZm9ybS03Iix7InRyYW5zbGF0aW9uLXJldmlzaW9uLWRhdGUiOiIyMDI0LTEyLTA5IDAyOjQ4OjA0KzAwMDAiLCJnZW5lcmF0b3IiOiJHbG90UHJlc3NcLzQuMC4xIiwiZG9tYWluIjoibWVzc2FnZXMiLCJsb2NhbGVfZGF0YSI6eyJtZXNzYWdlcyI6eyIiOnsiZG9tYWluIjoibWVzc2FnZXMiLCJwbHVyYWwtZm9ybXMiOiJucGx1cmFscz0xOyBwbHVyYWw9MDsiLCJsYW5nIjoiemhfQ04ifSwiRXJyb3I6IjpbIlx1NjJhNVx1OTUxOVx1ZmYxYSJdfX0sImNvbW1lbnQiOnsicmVmZXJlbmNlIjoiaW5jbHVkZXNcL2pzXC9pbmRleC5qcyJ9fSk=" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,dmFyIHdwY2Y3PXsiYXBpIjp7InJvb3QiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtanNvblwvIiwibmFtZXNwYWNlIjoiY29udGFjdC1mb3JtLTdcL3YxIn0sImNhY2hlZCI6MX0=" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/18f3752083f45ec40ae7fa1af4c8a7d9.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/9e198309c0f2d0627acb8e99a207da6b.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/d06dfa58e6d82ea57e843c0efa311619.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/plugins/litespeed-cache/assets/js/instant_click.min.js" defer></script>
+  <script src="/https_/goaltek.cn/recaptcha/api.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/1794904f685426a1b0a5559ff9de22c4.js" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,dmFyIHdwY2Y3X3JlY2FwdGNoYT17InNpdGVrZXkiOiI2TGN4UENJcUFBQUFBRXlkZ19zVXVLVURraV9CMlVpanhYTTlEeFhpIiwiYWN0aW9ucyI6eyJob21lcGFnZSI6ImhvbWVwYWdlIiwiY29udGFjdGZvcm0iOiJjb250YWN0Zm9ybSJ9fQ==" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/6618f50ee96327988ccb24365000741b.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/0cea789bf3b554100f719db9885d4ed6.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/37a427bcc7e9553a9b94e5f744f6a003.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/3ed794338af92d5087afb6fbd2333d5d.js" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,dmFyIGVsZW1lbnRvckZyb250ZW5kQ29uZmlnPXsiZW52aXJvbm1lbnRNb2RlIjp7ImVkaXQiOiExLCJ3cFByZXZpZXciOiExLCJpc1NjcmlwdERlYnVnIjohMX0sImkxOG4iOnsic2hhcmVPbkZhY2Vib29rIjoiXHU1NzI4XHU4MTM4XHU0ZTY2XHU0ZTBhXHU1MjA2XHU0ZWFiIiwic2hhcmVPblR3aXR0ZXIiOiJcdTUyMDZcdTRlYWJcdTUyMzBUd2l0dGVyIiwicGluSXQiOiJcdTk0ODlcdTRmNGYiLCJkb3dubG9hZCI6Ilx1NGUwYlx1OGY3ZCIsImRvd25sb2FkSW1hZ2UiOiJcdTRlMGJcdThmN2RcdTU2ZmVcdTcyNDciLCJmdWxsc2NyZWVuIjoiXHU1MTY4XHU1YzRmIiwiem9vbSI6Ilx1N2YyOVx1NjUzZSIsInNoYXJlIjoiXHU1MjA2XHU0ZWFiIiwicGxheVZpZGVvIjoiXHU2NGFkXHU2NTNlXHU4OWM2XHU5ODkxIiwicHJldmlvdXMiOiJcdTRlMGFcdTRlMDBcdTk4NzUiLCJuZXh0IjoiXHU0ZTBiXHU0ZTAwXHU5ODc1IiwiY2xvc2UiOiJcdTUxNzNcdTk1ZWQiLCJhMTF5Q2Fyb3VzZWxQcmV2U2xpZGVNZXNzYWdlIjoiXHU0ZTBhXHU0ZTAwXHU1ZjIwXHU1ZTdiXHU3MDZmXHU3MjQ3IiwiYTExeUNhcm91c2VsTmV4dFNsaWRlTWVzc2FnZSI6Ilx1NGUwYlx1NGUwMFx1NWYyMFx1NWU3Ylx1NzA2Zlx1NzI0NyIsImExMXlDYXJvdXNlbEZpcnN0U2xpZGVNZXNzYWdlIjoiXHU4ZmQ5XHU2NjJmXHU3YjJjXHU0ZTAwXHU1ZjIwXHU1ZTdiXHU3MDZmXHU3MjQ3IiwiYTExeUNhcm91c2VsTGFzdFNsaWRlTWVzc2FnZSI6Ilx1OGZkOVx1NjYyZlx1NjcwMFx1NTQwZVx1NGUwMFx1NWYyMFx1NWU3Ylx1NzA2Zlx1NzI0NyIsImExMXlDYXJvdXNlbFBhZ2luYXRpb25CdWxsZXRNZXNzYWdlIjoiXHU4ZjZjXHU1MjMwXHU1ZTdiXHU3MDZmXHU3MjQ3In0sImlzX3J0bCI6ITEsImJyZWFrcG9pbnRzIjp7InhzIjowLCJzbSI6NDgwLCJtZCI6NzY4LCJsZyI6MTAyNSwieGwiOjE0NDAsInh4bCI6MTYwMH0sInJlc3BvbnNpdmUiOnsiYnJlYWtwb2ludHMiOnsibW9iaWxlIjp7ImxhYmVsIjoiXHU2MjRiXHU2NzNhXHU3ZWI1XHU1NDExIiwidmFsdWUiOjc2NywiZGVmYXVsdF92YWx1ZSI6NzY3LCJkaXJlY3Rpb24iOiJtYXgiLCJpc19lbmFibGVkIjohMH0sIm1vYmlsZV9leHRyYSI6eyJsYWJlbCI6Ilx1NjI0Ylx1NjczYVx1NmEyYVx1NTQxMSIsInZhbHVlIjo4ODAsImRlZmF1bHRfdmFsdWUiOjg4MCwiZGlyZWN0aW9uIjoibWF4IiwiaXNfZW5hYmxlZCI6ITF9LCJ0YWJsZXQiOnsibGFiZWwiOiJcdTVlNzNcdTY3N2ZcdTc1MzVcdTgxMTFcdTdlYjVcdTU0MTEiLCJ2YWx1ZSI6MTAyNCwiZGVmYXVsdF92YWx1ZSI6MTAyNCwiZGlyZWN0aW9uIjoibWF4IiwiaXNfZW5hYmxlZCI6ITB9LCJ0YWJsZXRfZXh0cmEiOnsibGFiZWwiOiJcdTVlNzNcdTY3N2ZcdTc1MzVcdTgxMTFcdTZhMmFcdTU0MTEiLCJ2YWx1ZSI6MTIwMCwiZGVmYXVsdF92YWx1ZSI6MTIwMCwiZGlyZWN0aW9uIjoibWF4IiwiaXNfZW5hYmxlZCI6ITF9LCJsYXB0b3AiOnsibGFiZWwiOiJcdTdiMTRcdThiYjBcdTY3MmNcdTc1MzVcdTgxMTEiLCJ2YWx1ZSI6MTM2NiwiZGVmYXVsdF92YWx1ZSI6MTM2NiwiZGlyZWN0aW9uIjoibWF4IiwiaXNfZW5hYmxlZCI6ITF9LCJ3aWRlc2NyZWVuIjp7ImxhYmVsIjoiXHU1MTY4XHU1YmJkXHU1YzRmIiwidmFsdWUiOjI0MDAsImRlZmF1bHRfdmFsdWUiOjI0MDAsImRpcmVjdGlvbiI6Im1pbiIsImlzX2VuYWJsZWQiOiExfX0sImhhc0N1c3RvbUJyZWFrcG9pbnRzIjohMX0sInZlcnNpb24iOiIzLjMyLjQiLCJpc19zdGF0aWMiOiExLCJleHBlcmltZW50YWxGZWF0dXJlcyI6eyJlX2ZvbnRfaWNvbl9zdmciOiEwLCJhZGRpdGlvbmFsX2N1c3RvbV9icmVha3BvaW50cyI6ITAsImNvbnRhaW5lciI6ITAsInRoZW1lX2J1aWxkZXJfdjIiOiEwLCJuZXN0ZWQtZWxlbWVudHMiOiEwLCJob21lX3NjcmVlbiI6ITAsImdsb2JhbF9jbGFzc2VzX3Nob3VsZF9lbmZvcmNlX2NhcGFiaWxpdGllcyI6ITAsImVfdmFyaWFibGVzIjohMCwiY2xvdWQtbGlicmFyeSI6ITAsImVfb3B0X2luX3Y0X3BhZ2UiOiEwLCJpbXBvcnQtZXhwb3J0LWN1c3RvbWl6YXRpb24iOiEwLCJtZWdhLW1lbnUiOiEwLCJlX3Byb192YXJpYWJsZXMiOiEwfSwidXJscyI6eyJhc3NldHMiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvcGx1Z2luc1wvZWxlbWVudG9yXC9hc3NldHNcLyIsImFqYXh1cmwiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtYWRtaW5cL2FkbWluLWFqYXgucGhwIiwidXBsb2FkVXJsIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3VwbG9hZHMifSwibm9uY2VzIjp7ImZsb2F0aW5nQnV0dG9uc0NsaWNrVHJhY2tpbmciOl9fbGl0ZXNwZWVkX3Zhcl8wX199LCJzd2lwZXJDbGFzcyI6InN3aXBlciIsInNldHRpbmdzIjp7InBhZ2UiOltdLCJlZGl0b3JQcmVmZXJlbmNlcyI6W119LCJraXQiOnsiYm9keV9iYWNrZ3JvdW5kX2JhY2tncm91bmQiOiJjbGFzc2ljIiwiYWN0aXZlX2JyZWFrcG9pbnRzIjpbInZpZXdwb3J0X21vYmlsZSIsInZpZXdwb3J0X3RhYmxldCJdLCJnbG9iYWxfaW1hZ2VfbGlnaHRib3giOiJ5ZXMiLCJsaWdodGJveF9lbmFibGVfY291bnRlciI6InllcyIsImxpZ2h0Ym94X2VuYWJsZV9mdWxsc2NyZWVuIjoieWVzIiwibGlnaHRib3hfZW5hYmxlX3pvb20iOiJ5ZXMiLCJsaWdodGJveF9lbmFibGVfc2hhcmUiOiJ5ZXMiLCJsaWdodGJveF90aXRsZV9zcmMiOiJ0aXRsZSIsImxpZ2h0Ym94X2Rlc2NyaXB0aW9uX3NyYyI6ImRlc2NyaXB0aW9uIn0sInBvc3QiOnsiaWQiOjM1MjksInRpdGxlIjoiSG9tZSUyMC0lMjBTaGVuemhlbiUyMEdvYWx0ZWslMjBFbGVjdHJpYyUyMENvLiUyQ0x0ZCIsImV4Y2VycHQiOiIiLCJmZWF0dXJlZEltYWdlIjohMX19O3ZhciBlbGVtZW50b3JGcm9udGVuZENvbmZpZz17ImVudmlyb25tZW50TW9kZSI6eyJlZGl0IjohMSwid3BQcmV2aWV3IjohMSwiaXNTY3JpcHREZWJ1ZyI6ITF9LCJpMThuIjp7InNoYXJlT25GYWNlYm9vayI6Ilx1NTcyOFx1ODEzOFx1NGU2Nlx1NGUwYVx1NTIwNlx1NGVhYiIsInNoYXJlT25Ud2l0dGVyIjoiXHU1MjA2XHU0ZWFiXHU1MjMwVHdpdHRlciIsInBpbkl0IjoiXHU5NDg5XHU0ZjRmIiwiZG93bmxvYWQiOiJcdTRlMGJcdThmN2QiLCJkb3dubG9hZEltYWdlIjoiXHU0ZTBiXHU4ZjdkXHU1NmZlXHU3MjQ3IiwiZnVsbHNjcmVlbiI6Ilx1NTE2OFx1NWM0ZiIsInpvb20iOiJcdTdmMjlcdTY1M2UiLCJzaGFyZSI6Ilx1NTIwNlx1NGVhYiIsInBsYXlWaWRlbyI6Ilx1NjRhZFx1NjUzZVx1ODljNlx1OTg5MSIsInByZXZpb3VzIjoiXHU0ZTBhXHU0ZTAwXHU5ODc1IiwibmV4dCI6Ilx1NGUwYlx1NGUwMFx1OTg3NSIsImNsb3NlIjoiXHU1MTczXHU5NWVkIiwiYTExeUNhcm91c2VsUHJldlNsaWRlTWVzc2FnZSI6Ilx1NGUwYVx1NGUwMFx1NWYyMFx1NWU3Ylx1NzA2Zlx1NzI0NyIsImExMXlDYXJvdXNlbE5leHRTbGlkZU1lc3NhZ2UiOiJcdTRlMGJcdTRlMDBcdTVmMjBcdTVlN2JcdTcwNmZcdTcyNDciLCJhMTF5Q2Fyb3VzZWxGaXJzdFNsaWRlTWVzc2FnZSI6Ilx1OGZkOVx1NjYyZlx1N2IyY1x1NGUwMFx1NWYyMFx1NWU3Ylx1NzA2Zlx1NzI0NyIsImExMXlDYXJvdXNlbExhc3RTbGlkZU1lc3NhZ2UiOiJcdThmZDlcdTY2MmZcdTY3MDBcdTU0MGVcdTRlMDBcdTVmMjBcdTVlN2JcdTcwNmZcdTcyNDciLCJhMTF5Q2Fyb3VzZWxQYWdpbmF0aW9uQnVsbGV0TWVzc2FnZSI6Ilx1OGY2Y1x1NTIzMFx1NWU3Ylx1NzA2Zlx1NzI0NyJ9LCJpc19ydGwiOiExLCJicmVha3BvaW50cyI6eyJ4cyI6MCwic20iOjQ4MCwibWQiOjc2OCwibGciOjEwMjUsInhsIjoxNDQwLCJ4eGwiOjE2MDB9LCJyZXNwb25zaXZlIjp7ImJyZWFrcG9pbnRzIjp7Im1vYmlsZSI6eyJsYWJlbCI6Ilx1NjI0Ylx1NjczYVx1N2ViNVx1NTQxMSIsInZhbHVlIjo3NjcsImRlZmF1bHRfdmFsdWUiOjc2NywiZGlyZWN0aW9uIjoibWF4IiwiaXNfZW5hYmxlZCI6ITB9LCJtb2JpbGVfZXh0cmEiOnsibGFiZWwiOiJcdTYyNGJcdTY3M2FcdTZhMmFcdTU0MTEiLCJ2YWx1ZSI6ODgwLCJkZWZhdWx0X3ZhbHVlIjo4ODAsImRpcmVjdGlvbiI6Im1heCIsImlzX2VuYWJsZWQiOiExfSwidGFibGV0Ijp7ImxhYmVsIjoiXHU1ZTczXHU2NzdmXHU3NTM1XHU4MTExXHU3ZWI1XHU1NDExIiwidmFsdWUiOjEwMjQsImRlZmF1bHRfdmFsdWUiOjEwMjQsImRpcmVjdGlvbiI6Im1heCIsImlzX2VuYWJsZWQiOiEwfSwidGFibGV0X2V4dHJhIjp7ImxhYmVsIjoiXHU1ZTczXHU2NzdmXHU3NTM1XHU4MTExXHU2YTJhXHU1NDExIiwidmFsdWUiOjEyMDAsImRlZmF1bHRfdmFsdWUiOjEyMDAsImRpcmVjdGlvbiI6Im1heCIsImlzX2VuYWJsZWQiOiExfSwibGFwdG9wIjp7ImxhYmVsIjoiXHU3YjE0XHU4YmIwXHU2NzJjXHU3NTM1XHU4MTExIiwidmFsdWUiOjEzNjYsImRlZmF1bHRfdmFsdWUiOjEzNjYsImRpcmVjdGlvbiI6Im1heCIsImlzX2VuYWJsZWQiOiExfSwid2lkZXNjcmVlbiI6eyJsYWJlbCI6Ilx1NTE2OFx1NWJiZFx1NWM0ZiIsInZhbHVlIjoyNDAwLCJkZWZhdWx0X3ZhbHVlIjoyNDAwLCJkaXJlY3Rpb24iOiJtaW4iLCJpc19lbmFibGVkIjohMX19LCJoYXNDdXN0b21CcmVha3BvaW50cyI6ITF9LCJ2ZXJzaW9uIjoiMy4zMi40IiwiaXNfc3RhdGljIjohMSwiZXhwZXJpbWVudGFsRmVhdHVyZXMiOnsiZV9mb250X2ljb25fc3ZnIjohMCwiYWRkaXRpb25hbF9jdXN0b21fYnJlYWtwb2ludHMiOiEwLCJjb250YWluZXIiOiEwLCJ0aGVtZV9idWlsZGVyX3YyIjohMCwibmVzdGVkLWVsZW1lbnRzIjohMCwiaG9tZV9zY3JlZW4iOiEwLCJnbG9iYWxfY2xhc3Nlc19zaG91bGRfZW5mb3JjZV9jYXBhYmlsaXRpZXMiOiEwLCJlX3ZhcmlhYmxlcyI6ITAsImNsb3VkLWxpYnJhcnkiOiEwLCJlX29wdF9pbl92NF9wYWdlIjohMCwiaW1wb3J0LWV4cG9ydC1jdXN0b21pemF0aW9uIjohMCwibWVnYS1tZW51IjohMCwiZV9wcm9fdmFyaWFibGVzIjohMH0sInVybHMiOnsiYXNzZXRzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3BsdWdpbnNcL2VsZW1lbnRvclwvYXNzZXRzXC8iLCJhamF4dXJsIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWFkbWluXC9hZG1pbi1hamF4LnBocCIsInVwbG9hZFVybCI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC91cGxvYWRzIn0sIm5vbmNlcyI6eyJmbG9hdGluZ0J1dHRvbnNDbGlja1RyYWNraW5nIjpfX2xpdGVzcGVlZF92YXJfMF9ffSwic3dpcGVyQ2xhc3MiOiJzd2lwZXIiLCJzZXR0aW5ncyI6eyJwYWdlIjpbXSwiZWRpdG9yUHJlZmVyZW5jZXMiOltdfSwia2l0Ijp7ImJvZHlfYmFja2dyb3VuZF9iYWNrZ3JvdW5kIjoiY2xhc3NpYyIsImFjdGl2ZV9icmVha3BvaW50cyI6WyJ2aWV3cG9ydF9tb2JpbGUiLCJ2aWV3cG9ydF90YWJsZXQiXSwiZ2xvYmFsX2ltYWdlX2xpZ2h0Ym94IjoieWVzIiwibGlnaHRib3hfZW5hYmxlX2NvdW50ZXIiOiJ5ZXMiLCJsaWdodGJveF9lbmFibGVfZnVsbHNjcmVlbiI6InllcyIsImxpZ2h0Ym94X2VuYWJsZV96b29tIjoieWVzIiwibGlnaHRib3hfZW5hYmxlX3NoYXJlIjoieWVzIiwibGlnaHRib3hfdGl0bGVfc3JjIjoidGl0bGUiLCJsaWdodGJveF9kZXNjcmlwdGlvbl9zcmMiOiJkZXNjcmlwdGlvbiJ9LCJwb3N0Ijp7ImlkIjozNTI5LCJ0aXRsZSI6IkhvbWUlMjAtJTIwU2hlbnpoZW4lMjBHb2FsdGVrJTIwRWxlY3RyaWMlMjBDby4lMkNMdGQiLCJleGNlcnB0IjoiIiwiZmVhdHVyZWRJbWFnZSI6ITF9fQ==" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/a25877d9fb283c07426f3634d2e8d8f7.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/7dffa04e28ebc7566c7f41d9b842cea6.js" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,dmFyIEVsZW1lbnRvclByb0Zyb250ZW5kQ29uZmlnPXsiYWpheHVybCI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1hZG1pblwvYWRtaW4tYWpheC5waHAiLCJub25jZSI6X19saXRlc3BlZWRfdmFyXzFfXywidXJscyI6eyJhc3NldHMiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvcGx1Z2luc1wvZWxlbWVudG9yLXByb1wvYXNzZXRzXC8iLCJyZXN0IjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWpzb25cLyJ9LCJzZXR0aW5ncyI6eyJsYXp5X2xvYWRfYmFja2dyb3VuZF9pbWFnZXMiOiEwfSwicG9wdXAiOnsiaGFzUG9wVXBzIjohMX0sInNoYXJlQnV0dG9uc05ldHdvcmtzIjp7ImZhY2Vib29rIjp7InRpdGxlIjoiRmFjZWJvb2siLCJoYXNfY291bnRlciI6ITB9LCJ0d2l0dGVyIjp7InRpdGxlIjoiVHdpdHRlciJ9LCJsaW5rZWRpbiI6eyJ0aXRsZSI6IkxpbmtlZEluIiwiaGFzX2NvdW50ZXIiOiEwfSwicGludGVyZXN0Ijp7InRpdGxlIjoiUGludGVyZXN0IiwiaGFzX2NvdW50ZXIiOiEwfSwicmVkZGl0Ijp7InRpdGxlIjoiUmVkZGl0IiwiaGFzX2NvdW50ZXIiOiEwfSwidmsiOnsidGl0bGUiOiJWSyIsImhhc19jb3VudGVyIjohMH0sIm9kbm9rbGFzc25pa2kiOnsidGl0bGUiOiJPSyIsImhhc19jb3VudGVyIjohMH0sInR1bWJsciI6eyJ0aXRsZSI6IlR1bWJsciJ9LCJkaWdnIjp7InRpdGxlIjoiRGlnZyJ9LCJza3lwZSI6eyJ0aXRsZSI6IlNreXBlIn0sInN0dW1ibGV1cG9uIjp7InRpdGxlIjoiU3R1bWJsZVVwb24iLCJoYXNfY291bnRlciI6ITB9LCJtaXgiOnsidGl0bGUiOiJNaXgifSwidGVsZWdyYW0iOnsidGl0bGUiOiJUZWxlZ3JhbSJ9LCJwb2NrZXQiOnsidGl0bGUiOiJQb2NrZXQiLCJoYXNfY291bnRlciI6ITB9LCJ4aW5nIjp7InRpdGxlIjoiWElORyIsImhhc19jb3VudGVyIjohMH0sIndoYXRzYXBwIjp7InRpdGxlIjoiV2hhdHNBcHAifSwiZW1haWwiOnsidGl0bGUiOiJFbWFpbCJ9LCJwcmludCI6eyJ0aXRsZSI6IlByaW50In0sIngtdHdpdHRlciI6eyJ0aXRsZSI6IlgifSwidGhyZWFkcyI6eyJ0aXRsZSI6IlRocmVhZHMifX0sImZhY2Vib29rX3NkayI6eyJsYW5nIjoiemhfQ04iLCJhcHBfaWQiOiIifSwibG90dGllIjp7ImRlZmF1bHRBbmltYXRpb25VcmwiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvcGx1Z2luc1wvZWxlbWVudG9yLXByb1wvbW9kdWxlc1wvbG90dGllXC9hc3NldHNcL2FuaW1hdGlvbnNcL2RlZmF1bHQuanNvbiJ9fTt2YXIgRWxlbWVudG9yUHJvRnJvbnRlbmRDb25maWc9eyJhamF4dXJsIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWFkbWluXC9hZG1pbi1hamF4LnBocCIsIm5vbmNlIjpfX2xpdGVzcGVlZF92YXJfMV9fLCJ1cmxzIjp7ImFzc2V0cyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC9wbHVnaW5zXC9lbGVtZW50b3ItcHJvXC9hc3NldHNcLyIsInJlc3QiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtanNvblwvIn0sInNldHRpbmdzIjp7ImxhenlfbG9hZF9iYWNrZ3JvdW5kX2ltYWdlcyI6ITB9LCJwb3B1cCI6eyJoYXNQb3BVcHMiOiExfSwic2hhcmVCdXR0b25zTmV0d29ya3MiOnsiZmFjZWJvb2siOnsidGl0bGUiOiJGYWNlYm9vayIsImhhc19jb3VudGVyIjohMH0sInR3aXR0ZXIiOnsidGl0bGUiOiJUd2l0dGVyIn0sImxpbmtlZGluIjp7InRpdGxlIjoiTGlua2VkSW4iLCJoYXNfY291bnRlciI6ITB9LCJwaW50ZXJlc3QiOnsidGl0bGUiOiJQaW50ZXJlc3QiLCJoYXNfY291bnRlciI6ITB9LCJyZWRkaXQiOnsidGl0bGUiOiJSZWRkaXQiLCJoYXNfY291bnRlciI6ITB9LCJ2ayI6eyJ0aXRsZSI6IlZLIiwiaGFzX2NvdW50ZXIiOiEwfSwib2Rub2tsYXNzbmlraSI6eyJ0aXRsZSI6Ik9LIiwiaGFzX2NvdW50ZXIiOiEwfSwidHVtYmxyIjp7InRpdGxlIjoiVHVtYmxyIn0sImRpZ2ciOnsidGl0bGUiOiJEaWdnIn0sInNreXBlIjp7InRpdGxlIjoiU2t5cGUifSwic3R1bWJsZXVwb24iOnsidGl0bGUiOiJTdHVtYmxlVXBvbiIsImhhc19jb3VudGVyIjohMH0sIm1peCI6eyJ0aXRsZSI6Ik1peCJ9LCJ0ZWxlZ3JhbSI6eyJ0aXRsZSI6IlRlbGVncmFtIn0sInBvY2tldCI6eyJ0aXRsZSI6IlBvY2tldCIsImhhc19jb3VudGVyIjohMH0sInhpbmciOnsidGl0bGUiOiJYSU5HIiwiaGFzX2NvdW50ZXIiOiEwfSwid2hhdHNhcHAiOnsidGl0bGUiOiJXaGF0c0FwcCJ9LCJlbWFpbCI6eyJ0aXRsZSI6IkVtYWlsIn0sInByaW50Ijp7InRpdGxlIjoiUHJpbnQifSwieC10d2l0dGVyIjp7InRpdGxlIjoiWCJ9LCJ0aHJlYWRzIjp7InRpdGxlIjoiVGhyZWFkcyJ9fSwiZmFjZWJvb2tfc2RrIjp7ImxhbmciOiJ6aF9DTiIsImFwcF9pZCI6IiJ9LCJsb3R0aWUiOnsiZGVmYXVsdEFuaW1hdGlvblVybCI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC9wbHVnaW5zXC9lbGVtZW50b3ItcHJvXC9tb2R1bGVzXC9sb3R0aWVcL2Fzc2V0c1wvYW5pbWF0aW9uc1wvZGVmYXVsdC5qc29uIn19" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/f66da9363b97b44797146487667d5e89.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/a662459489545b578d6a24fb3634174b.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/77476f4b2abe1102d00540d09fb6fb0f.js" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,dmFyIHdvb2RtYXJ0X3NldHRpbmdzPXsibWVudV9zdG9yYWdlX2tleSI6Indvb2RtYXJ0XzI2NDMwYjc2YWRkOWQ0MzljYTg4MWIzNWYwY2RkNDVlIiwiYWpheF9kcm9wZG93bnNfc2F2ZSI6IjEiLCJwaG90b3N3aXBlX2Nsb3NlX29uX3Njcm9sbCI6IjEiLCJ3b29jb21tZXJjZV9hamF4X2FkZF90b19jYXJ0IjoieWVzIiwidmFyaWF0aW9uX2dhbGxlcnlfc3RvcmFnZV9tZXRob2QiOiJuZXciLCJlbGVtZW50b3Jfbm9fZ2FwIjoiZGlzYWJsZWQiLCJhZGRpbmdfdG9fY2FydCI6IlByb2Nlc3NpbmciLCJhZGRlZF90b19jYXJ0IjoiUHJvZHVjdCB3YXMgc3VjY2Vzc2Z1bGx5IGFkZGVkIHRvIHlvdXIgY2FydC4iLCJjb250aW51ZV9zaG9wcGluZyI6IkNvbnRpbnVlIHNob3BwaW5nIiwidmlld19jYXJ0IjoiVmlldyBDYXJ0IiwiZ29fdG9fY2hlY2tvdXQiOiJDaGVja291dCIsImxvYWRpbmciOiJMb2FkaW5nLi4uIiwiY291bnRkb3duX2RheXMiOiJkYXlzIiwiY291bnRkb3duX2hvdXJzIjoiaHIiLCJjb3VudGRvd25fbWlucyI6Im1pbiIsImNvdW50ZG93bl9zZWMiOiJzYyIsImNhcnRfdXJsIjoiIiwiYWpheHVybCI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1hZG1pblwvYWRtaW4tYWpheC5waHAiLCJhZGRfdG9fY2FydF9hY3Rpb24iOiJub3RoaW5nIiwiYWRkZWRfcG9wdXAiOiJubyIsImNhdGVnb3JpZXNfdG9nZ2xlIjoieWVzIiwiZW5hYmxlX3BvcHVwIjoibm8iLCJwb3B1cF9kZWxheSI6IjIwMDAiLCJwb3B1cF9ldmVudCI6InRpbWUiLCJwb3B1cF9zY3JvbGwiOiIxMDAwIiwicG9wdXBfcGFnZXMiOiIwIiwicHJvbW9fcG9wdXBfaGlkZV9tb2JpbGUiOiJ5ZXMiLCJwcm9kdWN0X2ltYWdlc19jYXB0aW9ucyI6Im5vIiwiYWpheF9hZGRfdG9fY2FydCI6IjEiLCJhbGxfcmVzdWx0cyI6IlZpZXcgYWxsIHJlc3VsdHMiLCJ6b29tX2VuYWJsZSI6InllcyIsImFqYXhfc2Nyb2xsIjoibm8iLCJhamF4X3Njcm9sbF9jbGFzcyI6Ii53ZC1wYWdlLWNvbnRlbnQiLCJhamF4X3Njcm9sbF9vZmZzZXQiOiIxMDAiLCJpbmZpbml0X3Njcm9sbF9vZmZzZXQiOiIzMDAiLCJwcm9kdWN0X3NsaWRlcl9hdXRvX2hlaWdodCI6Im5vIiwicHJpY2VfZmlsdGVyX2FjdGlvbiI6ImNsaWNrIiwicHJvZHVjdF9zbGlkZXJfYXV0b3BsYXkiOiIiLCJjbG9zZSI6IkNsb3NlIChFc2MpIiwic2hhcmVfZmIiOiJTaGFyZSBvbiBGYWNlYm9vayIsInBpbl9pdCI6IlBpbiBpdCIsInR3ZWV0IjoiU2hhcmUgb24gWCIsImRvd25sb2FkX2ltYWdlIjoiRG93bmxvYWQgaW1hZ2UiLCJvZmZfY2FudmFzX2NvbHVtbl9jbG9zZV9idG5fdGV4dCI6IkNsb3NlIiwiY29va2llc192ZXJzaW9uIjoiMSIsImhlYWRlcl9iYW5uZXJfdmVyc2lvbiI6IjEiLCJwcm9tb192ZXJzaW9uIjoiMSIsImhlYWRlcl9iYW5uZXJfY2xvc2VfYnRuIjoieWVzIiwiaGVhZGVyX2Jhbm5lcl9lbmFibGVkIjoibm8iLCJ3aGJfaGVhZGVyX2Nsb25lIjoiXG5cdDxkaXYgY2xhc3M9XCJ3aGItc3RpY2t5LWhlYWRlciB3aGItY2xvbmUgd2hiLW1haW4taGVhZGVyIHt7d3JhcHBlckNsYXNzZXN9fVwiPlxuXHRcdDxkaXYgY2xhc3M9XCJ7e2Nsb25lQ2xhc3N9fVwiPlxuXHRcdFx0PGRpdiBjbGFzcz1cImNvbnRhaW5lclwiPlxuXHRcdFx0XHQ8ZGl2IGNsYXNzPVwid2hiLWZsZXgtcm93IHdoYi1nZW5lcmFsLWhlYWRlci1pbm5lclwiPlxuXHRcdFx0XHRcdDxkaXYgY2xhc3M9XCJ3aGItY29sdW1uIHdoYi1jb2wtbGVmdCB3aGItdmlzaWJsZS1sZ1wiPlxuXHRcdFx0XHRcdFx0e3suc2l0ZS1sb2dvfX1cblx0XHRcdFx0XHQ8XC9kaXY+XG5cdFx0XHRcdFx0PGRpdiBjbGFzcz1cIndoYi1jb2x1bW4gd2hiLWNvbC1jZW50ZXIgd2hiLXZpc2libGUtbGdcIj5cblx0XHRcdFx0XHRcdHt7LndkLWhlYWRlci1tYWluLW5hdn19XG5cdFx0XHRcdFx0PFwvZGl2PlxuXHRcdFx0XHRcdDxkaXYgY2xhc3M9XCJ3aGItY29sdW1uIHdoYi1jb2wtcmlnaHQgd2hiLXZpc2libGUtbGdcIj5cblx0XHRcdFx0XHRcdHt7LndkLWhlYWRlci1teS1hY2NvdW50fX1cblx0XHRcdFx0XHRcdHt7LndkLWhlYWRlci1zZWFyY2g6bm90KC53ZC1oZWFkZXItc2VhcmNoLW1vYmlsZSl9fVxuXHRcdFx0XHRcdFx0e3sud2QtaGVhZGVyLXdpc2hsaXN0fX1cblx0XHRcdFx0XHRcdHt7LndkLWhlYWRlci1jb21wYXJlfX1cblx0XHRcdFx0XHRcdHt7LndkLWhlYWRlci1jYXJ0fX1cblx0XHRcdFx0XHRcdHt7LndkLWhlYWRlci1mcy1uYXZ9fVxuXHRcdFx0XHRcdDxcL2Rpdj5cblx0XHRcdFx0XHR7ey53aGItbW9iaWxlLWxlZnR9fVxuXHRcdFx0XHRcdHt7LndoYi1tb2JpbGUtY2VudGVyfX1cblx0XHRcdFx0XHR7ey53aGItbW9iaWxlLXJpZ2h0fX1cblx0XHRcdFx0PFwvZGl2PlxuXHRcdFx0PFwvZGl2PlxuXHRcdDxcL2Rpdj5cblx0PFwvZGl2PlxuIiwicGpheF90aW1lb3V0IjoiNTAwMCIsInNwbGl0X25hdl9maXgiOiIiLCJzaG9wX2ZpbHRlcnNfY2xvc2UiOiJubyIsIndvb19pbnN0YWxsZWQiOiIiLCJiYXNlX2hvdmVyX21vYmlsZV9jbGljayI6Im5vIiwiY2VudGVyZWRfZ2FsbGVyeV9zdGFydCI6IjEiLCJxdWlja3ZpZXdfaW5fcG9wdXBfZml4IjoiIiwib25lX3BhZ2VfbWVudV9vZmZzZXQiOiIxNTAiLCJob3Zlcl93aWR0aF9zbWFsbCI6IjEiLCJpc19tdWx0aXNpdGUiOiIiLCJjdXJyZW50X2Jsb2dfaWQiOiIxIiwic3dhdGNoZXNfc2Nyb2xsX3RvcF9kZXNrdG9wIjoibm8iLCJzd2F0Y2hlc19zY3JvbGxfdG9wX21vYmlsZSI6Im5vIiwibGF6eV9sb2FkaW5nX29mZnNldCI6IjAiLCJhZGRfdG9fY2FydF9hY3Rpb25fdGltZW91dCI6Im5vIiwiYWRkX3RvX2NhcnRfYWN0aW9uX3RpbWVvdXRfbnVtYmVyIjoiMyIsInNpbmdsZV9wcm9kdWN0X3ZhcmlhdGlvbnNfcHJpY2UiOiJubyIsImdvb2dsZV9tYXBfc3R5bGVfdGV4dCI6IkN1c3RvbSBzdHlsZSIsInF1aWNrX3Nob3AiOiJubyIsInN0aWNreV9wcm9kdWN0X2RldGFpbHNfb2Zmc2V0IjoiMTUwIiwic3RpY2t5X2FkZF90b19jYXJ0X29mZnNldCI6IjI1MCIsInN0aWNreV9wcm9kdWN0X2RldGFpbHNfZGlmZmVyZW50IjoiMTAwIiwicHJlbG9hZGVyX2RlbGF5IjoiMzAwIiwiY29tbWVudF9pbWFnZXNfdXBsb2FkX3NpemVfdGV4dCI6IlNvbWUgZmlsZXMgYXJlIHRvbyBsYXJnZS4gQWxsb3dlZCBmaWxlIHNpemUgaXMgMSBNQi4iLCJjb21tZW50X2ltYWdlc19jb3VudF90ZXh0IjoiWW91IGNhbiB1cGxvYWQgdXAgdG8gMyBpbWFnZXMgdG8geW91ciByZXZpZXcuIiwic2luZ2xlX3Byb2R1Y3RfY29tbWVudF9pbWFnZXNfcmVxdWlyZWQiOiJubyIsImNvbW1lbnRfcmVxdWlyZWRfaW1hZ2VzX2Vycm9yX3RleHQiOiJJbWFnZSBpcyByZXF1aXJlZC4iLCJjb21tZW50X2ltYWdlc191cGxvYWRfbWltZXNfdGV4dCI6IllvdSBhcmUgYWxsb3dlZCB0byB1cGxvYWQgaW1hZ2VzIG9ubHkgaW4gcG5nLCBqcGVnIGZvcm1hdHMuIiwiY29tbWVudF9pbWFnZXNfYWRkZWRfY291bnRfdGV4dCI6IkFkZGVkICVzIGltYWdlKHMpIiwiY29tbWVudF9pbWFnZXNfdXBsb2FkX3NpemUiOiIxMDQ4NTc2IiwiY29tbWVudF9pbWFnZXNfY291bnQiOiIzIiwic2VhcmNoX2lucHV0X3BhZGRpbmciOiJubyIsImNvbW1lbnRfaW1hZ2VzX3VwbG9hZF9taW1lcyI6eyJqcGd8anBlZ3xqcGUiOiJpbWFnZVwvanBlZyIsInBuZyI6ImltYWdlXC9wbmcifSwiaG9tZV91cmwiOiJodHRwczpcL1wvZ29hbHRlay5jblwvIiwic2hvcF91cmwiOiIiLCJhZ2VfdmVyaWZ5Ijoibm8iLCJiYW5uZXJfdmVyc2lvbl9jb29raWVfZXhwaXJlcyI6IjYwIiwicHJvbW9fdmVyc2lvbl9jb29raWVfZXhwaXJlcyI6IjciLCJhZ2VfdmVyaWZ5X2V4cGlyZXMiOiIzMCIsImNvdW50ZG93bl90aW1lem9uZSI6IkdNVCIsImNhcnRfcmVkaXJlY3RfYWZ0ZXJfYWRkIjoibm8iLCJzd2F0Y2hlc19sYWJlbHNfbmFtZSI6Im5vIiwicHJvZHVjdF9jYXRlZ29yaWVzX3BsYWNlaG9sZGVyIjoiU2VsZWN0IGEgY2F0ZWdvcnkiLCJwcm9kdWN0X2NhdGVnb3JpZXNfbm9fcmVzdWx0cyI6Ik5vIG1hdGNoZXMgZm91bmQiLCJjYXJ0X2hhc2hfa2V5Ijoid2NfY2FydF9oYXNoX2RiYTgwYTRiMmUyODgwMDZlMzQyODBkMTc1ZWI3Y2ViIiwiZnJhZ21lbnRfbmFtZSI6IndjX2ZyYWdtZW50c19kYmE4MGE0YjJlMjg4MDA2ZTM0MjgwZDE3NWViN2NlYiIsInBob3Rvc3dpcGVfdGVtcGxhdGUiOiI8ZGl2IGNsYXNzPVwicHN3cFwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiIHJvbGU9XCJkaWFsb2dcIiB0YWJpbmRleD1cIi0xXCI+PGRpdiBjbGFzcz1cInBzd3BfX2JnXCI+PFwvZGl2PjxkaXYgY2xhc3M9XCJwc3dwX19zY3JvbGwtd3JhcFwiPjxkaXYgY2xhc3M9XCJwc3dwX19jb250YWluZXJcIj48ZGl2IGNsYXNzPVwicHN3cF9faXRlbVwiPjxcL2Rpdj48ZGl2IGNsYXNzPVwicHN3cF9faXRlbVwiPjxcL2Rpdj48ZGl2IGNsYXNzPVwicHN3cF9faXRlbVwiPjxcL2Rpdj48XC9kaXY+PGRpdiBjbGFzcz1cInBzd3BfX3VpIHBzd3BfX3VpLS1oaWRkZW5cIj48ZGl2IGNsYXNzPVwicHN3cF9fdG9wLWJhclwiPjxkaXYgY2xhc3M9XCJwc3dwX19jb3VudGVyXCI+PFwvZGl2PjxidXR0b24gY2xhc3M9XCJwc3dwX19idXR0b24gcHN3cF9fYnV0dG9uLS1jbG9zZVwiIHRpdGxlPVwiQ2xvc2UgKEVzYylcIj48XC9idXR0b24+IDxidXR0b24gY2xhc3M9XCJwc3dwX19idXR0b24gcHN3cF9fYnV0dG9uLS1zaGFyZVwiIHRpdGxlPVwiU2hhcmVcIj48XC9idXR0b24+IDxidXR0b24gY2xhc3M9XCJwc3dwX19idXR0b24gcHN3cF9fYnV0dG9uLS1mc1wiIHRpdGxlPVwiVG9nZ2xlIGZ1bGxzY3JlZW5cIj48XC9idXR0b24+IDxidXR0b24gY2xhc3M9XCJwc3dwX19idXR0b24gcHN3cF9fYnV0dG9uLS16b29tXCIgdGl0bGU9XCJab29tIGluXC9vdXRcIj48XC9idXR0b24+PGRpdiBjbGFzcz1cInBzd3BfX3ByZWxvYWRlclwiPjxkaXYgY2xhc3M9XCJwc3dwX19wcmVsb2FkZXJfX2ljblwiPjxkaXYgY2xhc3M9XCJwc3dwX19wcmVsb2FkZXJfX2N1dFwiPjxkaXYgY2xhc3M9XCJwc3dwX19wcmVsb2FkZXJfX2RvbnV0XCI+PFwvZGl2PjxcL2Rpdj48XC9kaXY+PFwvZGl2PjxcL2Rpdj48ZGl2IGNsYXNzPVwicHN3cF9fc2hhcmUtbW9kYWwgcHN3cF9fc2hhcmUtbW9kYWwtLWhpZGRlbiBwc3dwX19zaW5nbGUtdGFwXCI+PGRpdiBjbGFzcz1cInBzd3BfX3NoYXJlLXRvb2x0aXBcIj48XC9kaXY+PFwvZGl2PjxidXR0b24gY2xhc3M9XCJwc3dwX19idXR0b24gcHN3cF9fYnV0dG9uLS1hcnJvdy0tbGVmdFwiIHRpdGxlPVwiUHJldmlvdXMgKGFycm93IGxlZnQpXCI+PFwvYnV0dG9uPiA8YnV0dG9uIGNsYXNzPVwicHN3cF9fYnV0dG9uIHBzd3BfX2J1dHRvbi0tYXJyb3ctLXJpZ2h0XCIgdGl0bGU9XCJOZXh0IChhcnJvdyByaWdodCk+XCI+PFwvYnV0dG9uPjxkaXYgY2xhc3M9XCJwc3dwX19jYXB0aW9uXCI+PGRpdiBjbGFzcz1cInBzd3BfX2NhcHRpb25fX2NlbnRlclwiPjxcL2Rpdj48XC9kaXY+PFwvZGl2PjxcL2Rpdj48XC9kaXY+IiwibG9hZF9tb3JlX2J1dHRvbl9wYWdlX3VybCI6InllcyIsImxvYWRfbW9yZV9idXR0b25fcGFnZV91cmxfb3B0IjoieWVzIiwibWVudV9pdGVtX2hvdmVyX3RvX2NsaWNrX29uX3Jlc3BvbnNpdmUiOiJubyIsImNsZWFyX21lbnVfb2Zmc2V0c19vbl9yZXNpemUiOiJ5ZXMiLCJ0aHJlZV9zaXh0eV9mcmFtZXJhdGUiOiI2MCIsInRocmVlX3NpeHR5X3ByZXZfbmV4dF9mcmFtZXMiOiI1IiwiYWpheF9zZWFyY2hfZGVsYXkiOiIzMDAiLCJhbmltYXRlZF9jb3VudGVyX3NwZWVkIjoiMzAwMCIsInNpdGVfd2lkdGgiOiIxMjIyIiwiY29va2llX3NlY3VyZV9wYXJhbSI6IjEiLCJjb29raWVfcGF0aCI6IlwvIiwidGhlbWVfZGlyIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnQiLCJzbGlkZXJfZGlzdG9ydGlvbl9lZmZlY3QiOiJzbGlkZXJXaXRoTm9pc2UiLCJjdXJyZW50X3BhZ2VfYnVpbGRlciI6ImVsZW1lbnRvciIsImNvbGxhcHNlX2Zvb3Rlcl93aWRnZXRzIjoieWVzIiwiY2Fyb3VzZWxfYnJlYWtwb2ludHMiOnsiMTAyNSI6ImxnIiwiNzY4Ljk4IjoibWQiLCIwIjoic20ifSwiZ3JpZF9nYWxsZXJ5X2NvbnRyb2wiOiJob3ZlciIsImdyaWRfZ2FsbGVyeV9lbmFibGVfYXJyb3dzIjoibm9uZSIsImFqYXhfc2hvcCI6IjAiLCJhZGRfdG9fY2FydF90ZXh0IjoiQWRkIHRvIGNhcnQiLCJtb2JpbGVfbmF2aWdhdGlvbl9kcmlsbGRvd25fYmFja190byI6IkJhY2sgdG8gJXMiLCJtb2JpbGVfbmF2aWdhdGlvbl9kcmlsbGRvd25fYmFja190b19tYWluX21lbnUiOiJCYWNrIHRvIG1lbnUiLCJtb2JpbGVfbmF2aWdhdGlvbl9kcmlsbGRvd25fYmFja190b19jYXRlZ29yaWVzIjoiQmFjayB0byBjYXRlZ29yaWVzIiwic2VhcmNoX2hpc3RvcnlfdGl0bGUiOiJTZWFyY2ggaGlzdG9yeSIsInNlYXJjaF9oaXN0b3J5X2NsZWFyX2FsbCI6IkNsZWFyIiwic2VhcmNoX2hpc3RvcnlfaXRlbXNfbGltaXQiOiI1Iiwic3dpcGVyX3ByZXZfc2xpZGVfbXNnIjoiUHJldmlvdXMgc2xpZGUiLCJzd2lwZXJfbmV4dF9zbGlkZV9tc2ciOiJOZXh0IHNsaWRlIiwic3dpcGVyX2ZpcnN0X3NsaWRlX21zZyI6IlRoaXMgaXMgdGhlIGZpcnN0IHNsaWRlIiwic3dpcGVyX2xhc3Rfc2xpZGVfbXNnIjoiVGhpcyBpcyB0aGUgbGFzdCBzbGlkZSIsInN3aXBlcl9wYWdpbmF0aW9uX2J1bGxldF9tc2ciOiJHbyB0byBzbGlkZSB7e2luZGV4fX0iLCJzd2lwZXJfc2xpZGVfbGFiZWxfbXNnIjoie3tpbmRleH19IFwvIHt7c2xpZGVzTGVuZ3RofX0iLCJ0b29sdGlwX2xlZnRfc2VsZWN0b3IiOiIud2QtYnV0dG9uc1tjbGFzcyo9XCJ3ZC1wb3MtclwiXSAud2QtYWN0aW9uLWJ0biwgLndkLXBvcnRmb2xpby1idG5zIC5wb3J0Zm9saW8tZW5sYXJnZSIsInRvb2x0aXBfdG9wX3NlbGVjdG9yIjoiLndkLXRvb2x0aXAsIC53ZC1idXR0b25zOm5vdChbY2xhc3MqPVwid2QtcG9zLXJcIl0pID4gLndkLWFjdGlvbi1idG4sIGJvZHk6bm90KC5jYXRhbG9nLW1vZGUtb24pOm5vdCgubG9naW4tc2VlLXByaWNlcykgLndkLWhvdmVyLWJhc2UgLndkLWJvdHRvbS1hY3Rpb25zIC53ZC1hY3Rpb24tYnRuLndkLXN0eWxlLWljb24sIC53ZC1ob3Zlci1iYXNlIC53ZC1jb21wYXJlLWJ0biwgYm9keTpub3QoLmxvZ2dlZC1pbikgLndkLXJldmlldy1saWtlcyBhIiwiYWpheF9saW5rcyI6Ii53ZC1uYXYtcHJvZHVjdC1jYXQgYSwgLndkLXBhZ2Utd3JhcHBlciAud2lkZ2V0X3Byb2R1Y3RfY2F0ZWdvcmllcyBhLCAud2lkZ2V0X2xheWVyZWRfbmF2X2ZpbHRlcnMgYSwgLndvb2NvbW1lcmNlLXdpZGdldC1sYXllcmVkLW5hdiBhLCAuZmlsdGVycy1hcmVhOm5vdCguY3VzdG9tLWNvbnRlbnQpIGEsIGJvZHkucG9zdC10eXBlLWFyY2hpdmUtcHJvZHVjdDpub3QoLndvb2NvbW1lcmNlLWFjY291bnQpIC53b29jb21tZXJjZS1wYWdpbmF0aW9uIGEsIGJvZHkudGF4LXByb2R1Y3RfY2F0Om5vdCgud29vY29tbWVyY2UtYWNjb3VudCkgLndvb2NvbW1lcmNlLXBhZ2luYXRpb24gYSwgLndkLXNob3AtdG9vbHMgYTpub3QoW3JlbD1cInY6dXJsXCJdKSwgLndvb2RtYXJ0LXdvb2NvbW1lcmNlLWxheWVyZWQtbmF2IGEsIC53b29kbWFydC1wcmljZS1maWx0ZXIgYSwgLndkLWNsZWFyLWZpbHRlcnMgYSwgLndvb2RtYXJ0LXdvb2NvbW1lcmNlLXNvcnQtYnkgYSwgLndvb2NvbW1lcmNlLXdpZGdldC1sYXllcmVkLW5hdi1saXN0IGEsIC53ZC13aWRnZXQtc3RvY2stc3RhdHVzIGEsIC53aWRnZXRfbmF2X21lZ2FfbWVudSBhLCAud2QtcHJvZHVjdHMtc2hvcC12aWV3IGEsIC53ZC1wcm9kdWN0cy1wZXItcGFnZSBhLCAud2QtY2F0IGEsIGJvZHlbY2xhc3MqPVwidGF4LXBhX1wiXSAud29vY29tbWVyY2UtcGFnaW5hdGlvbiBhLCAud2QtcHJvZHVjdC1jYXRlZ29yeS1maWx0ZXIgYSwgLndpZGdldF9icmFuZF9uYXYgYSIsIndpc2hsaXN0X2V4cGFuZGVkIjoibm8iLCJ3aXNobGlzdF9zaG93X3BvcHVwIjoiZW5hYmxlIiwid2lzaGxpc3RfcGFnZV9ub25jZSI6ImZkZmJjYzRjODciLCJ3aXNobGlzdF9mcmFnbWVudHNfbm9uY2UiOiI5NzMxY2NlM2RlIiwid2lzaGxpc3RfcmVtb3ZlX25vdGljZSI6IkRvIHlvdSByZWFsbHkgd2FudCB0byByZW1vdmUgdGhlc2UgcHJvZHVjdHM/Iiwid2lzaGxpc3RfaGFzaF9uYW1lIjoid29vZG1hcnRfd2lzaGxpc3RfaGFzaF82ZTM3NDc2ODYwYjcyZjgwOWM4MDFmMGJjNmM1MzE0ZSIsIndpc2hsaXN0X2ZyYWdtZW50X25hbWUiOiJ3b29kbWFydF93aXNobGlzdF9mcmFnbWVudHNfNmUzNzQ3Njg2MGI3MmY4MDljODAxZjBiYzZjNTMxNGUiLCJ3aXNobGlzdF9zYXZlX2J1dHRvbl9zdGF0ZSI6Im5vIiwiaXNfY3JpdGVyaWFfZW5hYmxlZCI6IiIsInN1bW1hcnlfY3JpdGVyaWFfaWRzIjoiIiwicmV2aWV3X2xpa2VzX3Rvb2x0aXAiOiJQbGVhc2UgbG9nIGluIHRvIHJhdGUgcmV2aWV3cy4iLCJ2aW1lb19saWJyYXJ5X3VybCI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9qc1wvbGlic1wvdmltZW8tcGxheWVyLm1pbi5qcyIsInJldmlld3NfY3JpdGVyaWFfcmF0aW5nX3JlcXVpcmVkIjoibm8iLCJpc19yYXRpbmdfc3VtbWFyeV9maWx0ZXJfZW5hYmxlZCI6IiJ9O3ZhciB3b29kbWFydF9wYWdlX2Nzcz17IndkLXN0eWxlLWJhc2UtY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL2Jhc2UubWluLmNzcyIsIndkLWhlbHBlcnMtd3BiLWVsZW0tY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL2hlbHBlcnMtd3BiLWVsZW0ubWluLmNzcyIsIndkLXJldm9sdXRpb24tc2xpZGVyLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC9pbnQtcmV2LXNsaWRlci5taW4uY3NzIiwid2QtZWxlbWVudG9yLWJhc2UtY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL2ludC1lbGVtLWJhc2UubWluLmNzcyIsIndkLWVsZW1lbnRvci1wcm8tYmFzZS1jc3MiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvdGhlbWVzXC93b29kbWFydFwvY3NzXC9wYXJ0c1wvaW50LWVsZW1lbnRvci1wcm8ubWluLmNzcyIsIndkLWludC13b3JkZmVuY2UtY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL2ludC13b3JkZmVuY2UubWluLmNzcyIsIndkLXdwLWJsb2Nrcy1jc3MiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvdGhlbWVzXC93b29kbWFydFwvY3NzXC9wYXJ0c1wvd3AtYmxvY2tzLm1pbi5jc3MiLCJ3ZC1oZWFkZXItYmFzZS1jc3MiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvdGhlbWVzXC93b29kbWFydFwvY3NzXC9wYXJ0c1wvaGVhZGVyLWJhc2UubWluLmNzcyIsIndkLW1vZC10b29scy1jc3MiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvdGhlbWVzXC93b29kbWFydFwvY3NzXC9wYXJ0c1wvbW9kLXRvb2xzLm1pbi5jc3MiLCJ3ZC1oZWFkZXItZWxlbWVudHMtYmFzZS1jc3MiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvdGhlbWVzXC93b29kbWFydFwvY3NzXC9wYXJ0c1wvaGVhZGVyLWVsLWJhc2UubWluLmNzcyIsIndkLXNvY2lhbC1pY29ucy1jc3MiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvdGhlbWVzXC93b29kbWFydFwvY3NzXC9wYXJ0c1wvZWwtc29jaWFsLWljb25zLm1pbi5jc3MiLCJ3ZC1tb2QtbmF2LW1lbnUtbGFiZWwtY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL21vZC1uYXYtbWVudS1sYWJlbC5taW4uY3NzIiwid2QtYnV0dG9uLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC9lbC1idXR0b24ubWluLmNzcyIsIndkLWhlYWRlci1zZWFyY2gtY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL2hlYWRlci1lbC1zZWFyY2gubWluLmNzcyIsIndkLWhlYWRlci1tb2JpbGUtbmF2LWRyb3Bkb3duLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC9oZWFkZXItZWwtbW9iaWxlLW5hdi1kcm9wZG93bi5taW4uY3NzIiwid2Qtc2VjdGlvbi10aXRsZS1jc3MiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvdGhlbWVzXC93b29kbWFydFwvY3NzXC9wYXJ0c1wvZWwtc2VjdGlvbi10aXRsZS5taW4uY3NzIiwid2QtYmxvZy1sb29wLWJhc2UtY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL2Jsb2ctbG9vcC1iYXNlLm1pbi5jc3MiLCJ3ZC1wb3N0LXR5cGVzLW1vZC1wcmVkZWZpbmVkLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC9wb3N0LXR5cGVzLW1vZC1wcmVkZWZpbmVkLm1pbi5jc3MiLCJ3ZC1ibG9nLWxvb3AtZGVzaWduLW1hc29ucnktY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL2Jsb2ctbG9vcC1kZXNpZ24tbWFzb25yeS5taW4uY3NzIiwid2Qtc3dpcGVyLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC9saWItc3dpcGVyLm1pbi5jc3MiLCJ3ZC1wb3N0LXR5cGVzLW1vZC1jYXRlZ29yaWVzLXN0eWxlLWJnLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC9wb3N0LXR5cGVzLW1vZC1jYXRlZ29yaWVzLXN0eWxlLWJnLm1pbi5jc3MiLCJ3ZC1wb3N0LXR5cGVzLW1vZC1kYXRlLXN0eWxlLWJnLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC9wb3N0LXR5cGVzLW1vZC1kYXRlLXN0eWxlLWJnLm1pbi5jc3MiLCJ3ZC1zd2lwZXItYXJyb3dzLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC9saWItc3dpcGVyLWFycm93cy5taW4uY3NzIiwid2Qtd2lkZ2V0LWNvbGxhcHNlLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC9vcHQtd2lkZ2V0LWNvbGxhcHNlLm1pbi5jc3MiLCJ3ZC1mb290ZXItYmFzZS1jc3MiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvdGhlbWVzXC93b29kbWFydFwvY3NzXC9wYXJ0c1wvZm9vdGVyLWJhc2UubWluLmNzcyIsIndkLXRleHQtYmxvY2stY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL2VsLXRleHQtYmxvY2subWluLmNzcyIsIndkLWxpc3QtY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL2VsLWxpc3QubWluLmNzcyIsIndkLWVsLWxpc3QtY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL2VsLWxpc3Qtd3BiLWVsZW0ubWluLmNzcyIsIndkLXNjcm9sbC10b3AtY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL29wdC1zY3JvbGx0b3RvcC5taW4uY3NzIiwid2QtaGVhZGVyLXNlYXJjaC1mdWxsc2NyZWVuLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC9oZWFkZXItZWwtc2VhcmNoLWZ1bGxzY3JlZW4tZ2VuZXJhbC5taW4uY3NzIiwid2QtaGVhZGVyLXNlYXJjaC1mdWxsc2NyZWVuLTEtY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL2hlYWRlci1lbC1zZWFyY2gtZnVsbHNjcmVlbi0xLm1pbi5jc3MiLCJ3ZC13ZC1zZWFyY2gtZm9ybS1jc3MiOiJodHRwczpcL1wvZ29hbHRlay5jblwvd3AtY29udGVudFwvdGhlbWVzXC93b29kbWFydFwvY3NzXC9wYXJ0c1wvd2Qtc2VhcmNoLWZvcm0ubWluLmNzcyIsIndkLXdkLXNlYXJjaC1yZXN1bHRzLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC93ZC1zZWFyY2gtcmVzdWx0cy5taW4uY3NzIiwid2Qtd2Qtc2VhcmNoLWRyb3Bkb3duLWNzcyI6Imh0dHBzOlwvXC9nb2FsdGVrLmNuXC93cC1jb250ZW50XC90aGVtZXNcL3dvb2RtYXJ0XC9jc3NcL3BhcnRzXC93ZC1zZWFyY2gtZHJvcGRvd24ubWluLmNzcyIsIndkLWNvb2tpZXMtcG9wdXAtY3NzIjoiaHR0cHM6XC9cL2dvYWx0ZWsuY25cL3dwLWNvbnRlbnRcL3RoZW1lc1wvd29vZG1hcnRcL2Nzc1wvcGFydHNcL29wdC1jb29raWVzLm1pbi5jc3MifQ==" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/e8b2d09a01186119902597f45df9b2d9.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/00714b252c654379f805e260b35b2e17.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/80f92a2d076d797b6a4c80ae8bfc97af.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/f88bbdf465561c8cddb89ded979696c6.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/eae15d6e15e4c025b9b111548a20fb58.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/f6b13ceceba15396e2749ffed8a0dba4.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/6546ce106b673df9e01ef4b14b5c6319.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/dc1b1f5ae8287eead6d2add330140992.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/3b781705ed8c5c8e48ace4a759148e93.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/122c0c0c9a85720f0148c11a9f636293.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/57b0a078d9b06765c308b18a54a7a065.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/5881f8fda33e114a2b5d7d53adbf18b5.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/d7c00ef16b3e8f1eadbc972a78f0d83f.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/b3746cc5ffce88326c095072656778dc.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/28986a9b20c588151fb46aa693b934f7.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/e6405e4b90de0d733dca3e15b47ea45e.js" defer></script>
+  <script src="/https_/goaltek.cn/wp-content/litespeed/js/4eed31b9e7e1c2ca211736a9b668c0ff.js" defer></script>
+  <script src="/https_/goaltek.cndata:text/javascript;base64,dmFyIHRwaj1qUXVlcnk7dmFyIHJldmFwaTE7aWYod2luZG93LlJTX01PRFVMRVM9PT11bmRlZmluZWQpd2luZG93LlJTX01PRFVMRVM9e307aWYoUlNfTU9EVUxFUy5tb2R1bGVzPT09dW5kZWZpbmVkKVJTX01PRFVMRVMubW9kdWxlcz17fTtSU19NT0RVTEVTLm1vZHVsZXMud29vZG1hcnRzbGlkZXJoYXJkd2FyZT17b25jZTpSU19NT0RVTEVTLm1vZHVsZXMud29vZG1hcnRzbGlkZXJoYXJkd2FyZSE9PXVuZGVmaW5lZD9SU19NT0RVTEVTLm1vZHVsZXMud29vZG1hcnRzbGlkZXJoYXJkd2FyZS5vbmNlOnVuZGVmaW5lZCxpbml0OmZ1bmN0aW9uKCl7d2luZG93LnJldmFwaTE9d2luZG93LnJldmFwaTE9PT11bmRlZmluZWR8fHdpbmRvdy5yZXZhcGkxPT09bnVsbHx8d2luZG93LnJldmFwaTEubGVuZ3RoPT09MD9kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgid29vZG1hcnQtc2xpZGVyLWhhcmR3YXJlIik6d2luZG93LnJldmFwaTE7aWYod2luZG93LnJldmFwaTE9PT1udWxsfHx3aW5kb3cucmV2YXBpMT09PXVuZGVmaW5lZHx8d2luZG93LnJldmFwaTEubGVuZ3RoPT0wKXt3aW5kb3cucmV2YXBpMWluaXRUcnk9d2luZG93LnJldmFwaTFpbml0VHJ5PT09dW5kZWZpbmVkPzA6d2luZG93LnJldmFwaTFpbml0VHJ5KzE7aWYod2luZG93LnJldmFwaTFpbml0VHJ5PDIwKXJlcXVlc3RBbmltYXRpb25GcmFtZShmdW5jdGlvbigpe1JTX01PRFVMRVMubW9kdWxlcy53b29kbWFydHNsaWRlcmhhcmR3YXJlLmluaXQoKX0pO3JldHVybn0Kd2luZG93LnJldmFwaTE9alF1ZXJ5KHdpbmRvdy5yZXZhcGkxKTtpZih3aW5kb3cucmV2YXBpMS5yZXZvbHV0aW9uPT11bmRlZmluZWQpe3JldnNsaWRlcl9zaG93RG91YmxlSnF1ZXJ5RXJyb3IoIndvb2RtYXJ0LXNsaWRlci1oYXJkd2FyZSIpO3JldHVybn0KcmV2YXBpMS5yZXZvbHV0aW9uSW5pdCh7cmV2YXBpOiJyZXZhcGkxIixEUFI6ImRwciIsc2xpZGVyTGF5b3V0OiJmdWxsc2NyZWVuIix2aXNpYmlsaXR5TGV2ZWxzOiIxMjQwLDEyNDAsNzc4LDQ4MCIsZ3JpZHdpZHRoOiIxMjQwLDEyNDAsNzc4LDQ4MCIsZ3JpZGhlaWdodDoiOTAwLDkwMCw2MDAsNjAwIixsYXp5VHlwZToic21hcnQiLHNwaW5uZXI6InNwaW5uZXIyIixwZXJzcGVjdGl2ZTo2MDAscGVyc3BlY3RpdmVUeXBlOiJsb2NhbCIsZWRpdG9yaGVpZ2h0OiI5MDAsNzQzLDYwMCw2MDAiLHJlc3BvbnNpdmVMZXZlbHM6IjEyNDAsMTI0MCw3NzgsNDgwIixwcm9ncmVzc0Jhcjp7ZGlzYWJsZVByb2dyZXNzQmFyOiEwfSxuYXZpZ2F0aW9uOnttb3VzZVNjcm9sbE5hdmlnYXRpb246ITEsd2hlZWxDYWxsRGVsYXk6MTAwMCx0b3VjaDp7dG91Y2hlbmFibGVkOiEwLHRvdWNoT25EZXNrdG9wOiEwLHN3aXBlX21pbl90b3VjaGVzOjUwfSxhcnJvd3M6e2VuYWJsZTohMCxzdHlsZToiY3VzdG9tIixoaWRlX29ubW9iaWxlOiEwLGhpZGVfdW5kZXI6Nzc4LGhpZGVfb25sZWF2ZTohMCxsZWZ0Ont9LHJpZ2h0Ont9fX0scGFyYWxsYXg6e2xldmVsczpbMSwyLDMsNCw1LDYsNyw4LDQ1LDQ2LDQ3LDQ4LDQ5LDUwLDUxLDU1XSx0eXBlOiJtb3VzZSIsZGlzYWJsZV9vbm1vYmlsZTohMH0sdmlld1BvcnQ6e2dsb2JhbDohMCxnbG9iYWxEaXN0OiItMjAwcHgiLGVuYWJsZTohMCx2aXNpYmxlX2FyZWE6IjIwJSIscHJlc2l6ZTohMH0sZmFsbGJhY2tzOnthbGxvd0hUTUw1QXV0b1BsYXlPbkFuZHJvaWQ6ITB9LH0pfX0KaWYod2luZG93LlJTX01PRFVMRVMuY2hlY2tNaW5pbWFsIT09dW5kZWZpbmVkKXt3aW5kb3cuUlNfTU9EVUxFUy5jaGVja01pbmltYWwoKX0=" defer></script>
+</body>
+</html>
+  );
+}

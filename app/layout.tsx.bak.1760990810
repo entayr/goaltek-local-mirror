@@ -1,0 +1,95 @@
+// /Users/entayr/goaltek-local/frontend/app/layout.tsx
+import type { Metadata } from "next";
+import "./globals.css";
+
+// Если у тебя есть Header/Footer — импортируй их.
+// Если нет — временно закомментируй эти строки.
+import Footer from "@/components/site/Footer";
+import Header from "@/components/site/Header";
+
+export const metadata: Metadata = {
+  title: "Goaltek — preview",
+  description: "Скелет сайта для переноса с WordPress",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        {/* --- ШРИФТЫ/СТИЛИ (минимум, чтобы не падало) --- */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Lato:400,700|Montserrat:100,400,600,800|Poppins:400,600&display=swap"
+        />
+        {/* Иконки woodmart */}
+        <link
+          rel="preload"
+          as="font"
+          href="/https_/goaltek.cn/wp-content/themes/woodmart/fonts/woodmart-font-2-400.woff2?v=8.2.6"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        {/* RevSlider иконки */}
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff"
+          href="/https_/goaltek.cn/wp-content/plugins/revslider/sr6/assets/fonts/revicons/revicons.woff"
+          crossOrigin=""
+        />
+
+        {/* Базовые стили темы (локальные копии в /public) */}
+        <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/themes/woodmart/style.css" />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/themes/woodmart/css/parts/header.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/themes/woodmart/css/parts/navigation.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/https_/goaltek.cn/wp-content/themes/woodmart/css/parts/buttons.min.css"
+        />
+
+        {/* Litespeed ucss/css — добавляй по мере наличия локальных файлов */}
+        {/* <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/ucss/0100179bad3897fe0a46cc5765ae67a0b94c.css" /> */}
+        {/* <link rel="stylesheet" href="/https_/goaltek.cn/wp-content/litespeed/css/190fb4ebe5c262b3f3a6024fe785deec.css" /> */}
+        {/* ...и т.д. */}
+
+        {/* Наши локальные правки поверх всего */}
+        <link rel="stylesheet" href="/styles/overrides.css" />
+      </head>
+
+      <body className="bg-[#101010] text-white">
+        {/* Шапка и контент */}
+        <Header />
+        <main id="page" className="min-h-[60vh]">
+          {children}
+        </main>
+        <Footer />
+
+        {/* Монтажная точка для back-to-top (если используешь public/scripts/ui-fixes.js) */}
+        <div id="backToTop" />
+
+        {/* --- СКРИПТЫ --- 
+            ВАЖНО: никакого src="data:text/javascript,..." и никакого «сырого» HTML/JS,
+            которые содержат символы < и /> вне JSX.
+            Только корректные <script src="..."> или безопасные inline-скрипты через dangerouslySetInnerHTML.
+        */}
+
+        {/* jQuery (локальная копия, если скачана) */}
+        {/* <script src="/https_/goaltek.cn/wp-includes/js/jquery/jquery.min.js" defer></script> */}
+
+        {/* Elementor/RevSlider — подключай ПО ОДНОМУ после проверки наличия файлов */}
+        {/* <script src="/https_/goaltek.cn/wp-content/plugins/revslider/public/assets/js/rbtools.min.js" defer></script>
+        <script src="/https_/goaltek.cn/wp-content/plugins/revslider/public/assets/js/rs6.min.js" defer></script> */}
+      <script src="/scripts/init-revslider.js" defer></script>
+
+        {/* Наши мини-фиксы (если файл есть в /public/scripts) */}
+        {/* <script src="/scripts/ui-fixes.js" defer></script> */}
+      </body>
+    </html>
+  );
+}

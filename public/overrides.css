@@ -1,0 +1,55 @@
+/* --- TEMP: удержать пункты меню в одну строку --- */
+.whb-general-header .wd-header-main-nav .menu {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  align-items: center;
+  gap: 0; /* как у woodmart по умолчанию (между li управляется внутренними классами) */
+}
+/* --- FIX: выравнивание верхнего меню в одну линию и по центру по высоте --- */
+.whb-general-header .wd-header-main-nav .menu {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  align-items: center; /* вертикальная центровка */
+}
+
+.whb-general-header .wd-header-main-nav .menu > li > a.woodmart-nav-link {
+  display: flex;
+  align-items: center;     /* текст и стрелка по центру */
+  line-height: 1;          /* убираем «надувание» строки */
+}
+
+/* если межбуквенные/сдвиги шрифта мешают ширине — чуть уменьшаем */
+.whb-general-header .wd-header-main-nav .menu > li > a .nav-link-text {
+  letter-spacing: 0;       /* woodmart иногда задаёт больше — обрезаем */
+}
+.whb-general-header .wd-header-main-nav .menu > li {
+  white-space: normal; /* чтобы многострочные подписи внутри dropdown НЕ ломали строку меню */
+}
+/* меню: тонкий шрифт */
+.whb-general-header .wd-nav-main > li > a .nav-link-text {
+  font-weight: 400 !important;
+}
+
+/* фон шапки */
+.whb-general-header {
+  background-color: #111 !important;
+}
+
+/* кнопка Contact Us */
+.whb-general-header .btn {
+  background: #fdd100 !important;
+  color: #333 !important;
+  border-radius: 9999px !important;
+  border: none !important;
+}
+.whb-general-header .btn:hover {
+  background: #333 !important;
+  color: #fff !important;
+}
+
+/* убрать квадратики после пунктов меню */
+.menu .woodmart-nav-link::after {
+  content: none !important;
+}

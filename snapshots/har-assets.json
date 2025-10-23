@@ -1,0 +1,534 @@
+[
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/10/GTK-logo-%E9%BB%84%E7%81%AF%E7%99%BD%E5%AD%97-350x1001-1.png",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/10/GTK-logo-%E9%BB%84%E7%81%AF%E7%99%BD%E5%AD%97-350x1001-1.png"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/GTK-logo-%E9%BB%84%E7%81%AF%E7%99%BD%E5%AD%97-2.svg",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/GTK-logo-%E9%BB%84%E7%81%AF%E7%99%BD%E5%AD%97-2.svg"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/address.svg",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/address.svg"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/wd-phone-dark.svg",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/wd-phone-dark.svg"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/wd-envelope-dark.svg",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/wd-envelope-dark.svg"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/17a8a43684c6bb0546fe849ac00ed854.css?ver=ed854",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/17a8a43684c6bb0546fe849ac00ed854.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/f9b4dbba608e39bf0a3236284feafff1.css?ver=afff1",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/f9b4dbba608e39bf0a3236284feafff1.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/924a7447722bbdaa7aca874cd070abe2.css?ver=0abe2",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/924a7447722bbdaa7aca874cd070abe2.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/8f56bd58f14cd07447831fe8f9a2304e.css?ver=2304e",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/8f56bd58f14cd07447831fe8f9a2304e.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/878021eaaad80a31ad0c82e000dd4536.css?ver=d4536",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/878021eaaad80a31ad0c82e000dd4536.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/4fdce8322da11945d8aa13a38b992be0.css?ver=92be0",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/4fdce8322da11945d8aa13a38b992be0.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/3b55f852fd55413eeca1a8a477139c0a.css?ver=39c0a",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/3b55f852fd55413eeca1a8a477139c0a.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/e27049f2de81fc9fe63e3d61d95df7d1.css?ver=df7d1",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/e27049f2de81fc9fe63e3d61d95df7d1.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/8e4b845f0634a85e5b46bc34d915d61d.css?ver=5d61d",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/8e4b845f0634a85e5b46bc34d915d61d.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/4abc1870b648cdc3ef3866155a46935a.css?ver=6935a",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/4abc1870b648cdc3ef3866155a46935a.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/eff700722da37719038e5d6d9d3e139c.css?ver=e139c",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/eff700722da37719038e5d6d9d3e139c.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/b16c20194eb2075996cc2f4df0ccc8b7.css?ver=cc8b7",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/b16c20194eb2075996cc2f4df0ccc8b7.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/ab295c2bae406b082b53aae2d49534b0.css?ver=534b0",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/ab295c2bae406b082b53aae2d49534b0.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/370a4ecb5a3fe7a6ef516cff39752cfe.css?ver=52cfe",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/370a4ecb5a3fe7a6ef516cff39752cfe.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/fdee7fda645e4d43333f3920fc3c39c9.css?ver=c39c9",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/fdee7fda645e4d43333f3920fc3c39c9.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/190fb4ebe5c262b3f3a6024fe785deec.css?ver=5deec",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/190fb4ebe5c262b3f3a6024fe785deec.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/b493d8c276781dbcbb2489d7d515b6ef.css?ver=5b6ef",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/b493d8c276781dbcbb2489d7d515b6ef.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/76bb8241697f6a2711dad83e438893b0.css?ver=893b0",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/76bb8241697f6a2711dad83e438893b0.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/5b3e074180c1b3648d5888b2fb8cb986.css?ver=cb986",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/5b3e074180c1b3648d5888b2fb8cb986.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/38ce33f07dd9c1fe86705a277d138aad.css?ver=38aad",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/38ce33f07dd9c1fe86705a277d138aad.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/1df2a2fcb6958a21863f36f0c4449398.css?ver=49398",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/1df2a2fcb6958a21863f36f0c4449398.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/0100179bad3897fe0a46cc5765ae67a0.css?ver=e67a0",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/0100179bad3897fe0a46cc5765ae67a0.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/66ea6cb2d94687e70eabcaae1aed69aa.css?ver=d69aa",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/66ea6cb2d94687e70eabcaae1aed69aa.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/02377c6d49ab97960ee6d73a010f77f3.css?ver=f77f3",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/02377c6d49ab97960ee6d73a010f77f3.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/893c3de6d987939c17fd9291ca61d687.css?ver=1d687",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/893c3de6d987939c17fd9291ca61d687.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/d129bfbd02ea208e74e36ef270dce81c.css?ver=ce81c",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/d129bfbd02ea208e74e36ef270dce81c.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/32af439b0edac586c48fdb481e45bf27.css?ver=5bf27",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/32af439b0edac586c48fdb481e45bf27.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/f967bd599362ea5e9752f3265e9a164b.css?ver=a164b",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/f967bd599362ea5e9752f3265e9a164b.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/40333ab4f2052bb096852e8270431407.css?ver=31407",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/40333ab4f2052bb096852e8270431407.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/203197ca88d06cc8d1028e223fb20b21.css?ver=20b21",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/203197ca88d06cc8d1028e223fb20b21.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/8f046331d5fac03eb0b7f189884714fa.css?ver=714fa",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/8f046331d5fac03eb0b7f189884714fa.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/8e69ebb5a41b6ae2cfaa842088da169d.css?ver=a169d",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/8e69ebb5a41b6ae2cfaa842088da169d.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/9279998123059df4948724ff34f3a091.css?ver=3a091",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/9279998123059df4948724ff34f3a091.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/1544da384220cec40062e32dad96360b.css?ver=6360b",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/1544da384220cec40062e32dad96360b.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/8b3e4548afcbd473b38c44d2d26aa85e.css?ver=aa85e",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/8b3e4548afcbd473b38c44d2d26aa85e.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/969ead782300f2b994f2bb845ec2caa4.css?ver=2caa4",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/969ead782300f2b994f2bb845ec2caa4.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/1418f5e1ee75b43df196e128860000ac.css?ver=000ac",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/1418f5e1ee75b43df196e128860000ac.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/bd692d5d8bae16c85fab3141535fc2e1.css?ver=fc2e1",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/bd692d5d8bae16c85fab3141535fc2e1.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/98cd0db0f529c2fc70456f628da2ef81.css?ver=2ef81",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/98cd0db0f529c2fc70456f628da2ef81.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/5a0b26379a5f3bcf30f9dfdbd5a11a73.css?ver=11a73",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/5a0b26379a5f3bcf30f9dfdbd5a11a73.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/992a9177969c75fb40f77c4e0b4840c9.css?ver=840c9",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/992a9177969c75fb40f77c4e0b4840c9.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/fdae8e40fbf90ddfd81124923c1d836c.css?ver=d836c",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/fdae8e40fbf90ddfd81124923c1d836c.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/f32f01e674d2acad44fddf60c5149fa8.css?ver=49fa8",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/f32f01e674d2acad44fddf60c5149fa8.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/b3c736b2e0cf6e8268ffa788347d289c.css?ver=d289c",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/b3c736b2e0cf6e8268ffa788347d289c.css"
+  },
+  {
+    "url": "https://fonts.googleapis.com/css?family=Lato%3A400%2C700%7CMontserrat%3A400%2C600%2C100%2C800%7CPoppins%3A400%2C600&ver=8.2.6&display=swap",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/f4696d85618c3d3a43a1524f7756e083.css?ver=6e083",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/f4696d85618c3d3a43a1524f7756e083.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/8671ee81098e8f3b7ec5779c091e75f7.css?ver=e75f7",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/8671ee81098e8f3b7ec5779c091e75f7.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/e52c57791a99f386d6da33974fe32ffb.css?ver=32ffb",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/e52c57791a99f386d6da33974fe32ffb.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/cafd2cf588b3203f535172da46a8a6ac.css?ver=8a6ac",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/cafd2cf588b3203f535172da46a8a6ac.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-includes/js/jquery/jquery.min.js",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-includes/js/jquery/jquery.min.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/2f67002fed375e9c957d866aa91c145c.js?ver=c145c",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/2f67002fed375e9c957d866aa91c145c.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/867db058ce8bdc8b12500961229a3638.js?ver=a3638",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/867db058ce8bdc8b12500961229a3638.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/6be372c0c63522f2aa3c48a88237293c.js?ver=7293c",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/6be372c0c63522f2aa3c48a88237293c.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/1717b7fca9cc9ed50302d290c2d54137.css?ver=22629",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/1717b7fca9cc9ed50302d290c2d54137.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2025/07/%E5%AE%98%E7%BD%91%E6%96%B0%E5%93%81%E9%A2%84%E5%91%8A500x500-scaled.jpg.webp",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2025/07/%E5%AE%98%E7%BD%91%E6%96%B0%E5%93%81%E9%A2%84%E5%91%8A500x500-scaled.jpg.webp"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/plugins/revslider/sr6/assets/assets/dummy.png",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/plugins/revslider/sr6/assets/assets/dummy.png"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/5295aadd132053c0efc3589e5249d24b.css?ver=b8c44",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/5295aadd132053c0efc3589e5249d24b.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/LinkedIn%E5%85%B3%E6%B3%A8.png",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/LinkedIn%E5%85%B3%E6%B3%A8.png"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/YouTube%E5%85%B3%E6%B3%A8.png",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/YouTube%E5%85%B3%E6%B3%A8.png"
+  },
+  {
+    "url": "https://fonts.googleapis.com/css?family=Roboto:400%7CMontserrat:100%2C600%2C800%7CLato:400&display=swap",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/plugins/revslider/sr6/assets/fonts/revicons/revicons.woff?5510888",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/plugins/revslider/sr6/assets/fonts/revicons/revicons.woff"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/plugins/revslider/sr6/assets/fonts/font-awesome/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/plugins/revslider/sr6/assets/fonts/font-awesome/fonts/fontawesome-webfont.woff2"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/36738e365bf4dd0beeec7ebe8b5b75c1.css?ver=b75c1",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/36738e365bf4dd0beeec7ebe8b5b75c1.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/ccfdc55b50d8ad51eaa7c4473f55558d.css?ver=5558d",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/ccfdc55b50d8ad51eaa7c4473f55558d.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/4150f1a53deb77db50f79864b38c4949.css?ver=c4949",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/4150f1a53deb77db50f79864b38c4949.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/css/3ef27344edf77a84f20b2b47c8a09aa2.css?ver=09aa2",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/css/3ef27344edf77a84f20b2b47c8a09aa2.css"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/bae9c267e34f3cfbbfeeba7ca55ac3cb.js?ver=ac3cb",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/bae9c267e34f3cfbbfeeba7ca55ac3cb.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/39493fd31194accc86329db66e4eb5dc.js?ver=eb5dc",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/39493fd31194accc86329db66e4eb5dc.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/c46f5cee9032da35d8967f5da337706b.js?ver=7706b",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/c46f5cee9032da35d8967f5da337706b.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/18f3752083f45ec40ae7fa1af4c8a7d9.js?ver=8a7d9",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/18f3752083f45ec40ae7fa1af4c8a7d9.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/9e198309c0f2d0627acb8e99a207da6b.js?ver=7da6b",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/9e198309c0f2d0627acb8e99a207da6b.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/d06dfa58e6d82ea57e843c0efa311619.js?ver=11619",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/d06dfa58e6d82ea57e843c0efa311619.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/plugins/litespeed-cache/assets/js/instant_click.min.js",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/plugins/litespeed-cache/assets/js/instant_click.min.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/1794904f685426a1b0a5559ff9de22c4.js?ver=e22c4",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/1794904f685426a1b0a5559ff9de22c4.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/6618f50ee96327988ccb24365000741b.js?ver=0741b",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/6618f50ee96327988ccb24365000741b.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/0cea789bf3b554100f719db9885d4ed6.js?ver=d4ed6",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/0cea789bf3b554100f719db9885d4ed6.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/37a427bcc7e9553a9b94e5f744f6a003.js?ver=6a003",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/37a427bcc7e9553a9b94e5f744f6a003.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/3ed794338af92d5087afb6fbd2333d5d.js?ver=33d5d",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/3ed794338af92d5087afb6fbd2333d5d.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/a25877d9fb283c07426f3634d2e8d8f7.js?ver=8d8f7",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/a25877d9fb283c07426f3634d2e8d8f7.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/7dffa04e28ebc7566c7f41d9b842cea6.js?ver=2cea6",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/7dffa04e28ebc7566c7f41d9b842cea6.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/f66da9363b97b44797146487667d5e89.js?ver=d5e89",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/f66da9363b97b44797146487667d5e89.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/a662459489545b578d6a24fb3634174b.js?ver=4174b",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/a662459489545b578d6a24fb3634174b.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/77476f4b2abe1102d00540d09fb6fb0f.js?ver=6fb0f",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/77476f4b2abe1102d00540d09fb6fb0f.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/e8b2d09a01186119902597f45df9b2d9.js?ver=9b2d9",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/e8b2d09a01186119902597f45df9b2d9.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/00714b252c654379f805e260b35b2e17.js?ver=b2e17",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/00714b252c654379f805e260b35b2e17.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/80f92a2d076d797b6a4c80ae8bfc97af.js?ver=c97af",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/80f92a2d076d797b6a4c80ae8bfc97af.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/f88bbdf465561c8cddb89ded979696c6.js?ver=696c6",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/f88bbdf465561c8cddb89ded979696c6.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/eae15d6e15e4c025b9b111548a20fb58.js?ver=0fb58",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/eae15d6e15e4c025b9b111548a20fb58.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/f6b13ceceba15396e2749ffed8a0dba4.js?ver=0dba4",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/f6b13ceceba15396e2749ffed8a0dba4.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/6546ce106b673df9e01ef4b14b5c6319.js?ver=c6319",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/6546ce106b673df9e01ef4b14b5c6319.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/dc1b1f5ae8287eead6d2add330140992.js?ver=40992",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/dc1b1f5ae8287eead6d2add330140992.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/3b781705ed8c5c8e48ace4a759148e93.js?ver=48e93",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/3b781705ed8c5c8e48ace4a759148e93.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/122c0c0c9a85720f0148c11a9f636293.js?ver=36293",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/122c0c0c9a85720f0148c11a9f636293.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/57b0a078d9b06765c308b18a54a7a065.js?ver=7a065",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/57b0a078d9b06765c308b18a54a7a065.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/5881f8fda33e114a2b5d7d53adbf18b5.js?ver=f18b5",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/5881f8fda33e114a2b5d7d53adbf18b5.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/d7c00ef16b3e8f1eadbc972a78f0d83f.js?ver=0d83f",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/d7c00ef16b3e8f1eadbc972a78f0d83f.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/b3746cc5ffce88326c095072656778dc.js?ver=778dc",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/b3746cc5ffce88326c095072656778dc.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/28986a9b20c588151fb46aa693b934f7.js?ver=934f7",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/28986a9b20c588151fb46aa693b934f7.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/e6405e4b90de0d733dca3e15b47ea45e.js?ver=ea45e",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/e6405e4b90de0d733dca3e15b47ea45e.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/litespeed/js/4eed31b9e7e1c2ca211736a9b668c0ff.js?ver=8c0ff",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/litespeed/js/4eed31b9e7e1c2ca211736a9b668c0ff.js"
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHjx4wXiWtFCc.woff2",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/s/lato/v25/S6uyw4BMUTPHjx4wXiWtFCc.woff2"
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/lato/v25/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/s/lato/v25/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/themes/woodmart/fonts/woodmart-font-2-400.woff2?v=8.2.6",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/themes/woodmart/fonts/woodmart-font-2-400.woff2"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/%E4%BA%A7%E5%93%81%E5%88%86%E7%B1%BBtorches-scaled.webp",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/%E4%BA%A7%E5%93%81%E5%88%86%E7%B1%BBtorches-scaled.webp"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/%E4%BA%A7%E5%93%81%E5%88%86%E7%B1%BBhandlamp1-scaled.webp",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/%E4%BA%A7%E5%93%81%E5%88%86%E7%B1%BBhandlamp1-scaled.webp"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/%E4%BA%A7%E5%93%81%E5%88%86%E7%B1%BBheadtorches-scaled.webp",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/%E4%BA%A7%E5%93%81%E5%88%86%E7%B1%BBheadtorches-scaled.webp"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2025/06/%E7%81%AF%E5%A1%94-2.png",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2025/06/%E7%81%AF%E5%A1%94-2.png"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/FOOTER%E5%9B%BE-%E6%8B%B7%E8%B4%9D1-scaled.webp",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/FOOTER%E5%9B%BE-%E6%8B%B7%E8%B4%9D1-scaled.webp"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/FOOTER%E5%9B%BE-%E6%8B%B7%E8%B4%9D-2-scaled.webp",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/FOOTER%E5%9B%BE-%E6%8B%B7%E8%B4%9D-2-scaled.webp"
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/roboto/v49/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbVmUiAz0klQmz24.woff",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/s/roboto/v49/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbVmUiAz0klQmz24.woff"
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/elementor/google-fonts/fonts/archivo-k3kpo8udi-1m0wlsv9xaw6lqkqwy8q82slydoxi.woff2",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/elementor/google-fonts/fonts/archivo-k3kpo8udi-1m0wlsv9xaw6lqkqwy8q82slydoxi.woff2"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/plugins/elementor/assets/js/section-frontend-handlers.d85ab872da118940910d.bundle.min.js",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/plugins/elementor/assets/js/section-frontend-handlers.d85ab872da118940910d.bundle.min.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/plugins/elementor/assets/js/shared-frontend-handlers.4c8abccc3e268b0767b2.bundle.min.js",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/plugins/elementor/assets/js/shared-frontend-handlers.4c8abccc3e268b0767b2.bundle.min.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/plugins/elementor/assets/js/video.87291d1f5076f8939c18.bundle.min.js",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/plugins/elementor/assets/js/video.87291d1f5076f8939c18.bundle.min.js"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/plugins/revslider/sr6/assets/assets/transparent.png",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/plugins/revslider/sr6/assets/assets/transparent.png"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2025/07/%E7%81%AF%E5%A1%94%E5%AE%B6%E6%97%8F%E5%9B%BE.png",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2025/07/%E7%81%AF%E5%A1%94%E5%AE%B6%E6%97%8F%E5%9B%BE.png"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/revslider/slider-hardware/black-electronics-s-3-smoke-opt.png",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/revslider/slider-hardware/black-electronics-s-3-smoke-opt.png"
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBHMdazTgWw.woff2",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBHMdazTgWw.woff2"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/%E5%A4%B4%E7%81%AF1.1.png",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/%E5%A4%B4%E7%81%AF1.1.png"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/revslider/slider-hardware/black-electronics-s-3-bg-opt.jpg",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/revslider/slider-hardware/black-electronics-s-3-bg-opt.jpg"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/%E9%A6%96%E9%A1%B5%E4%BA%A7%E5%93%81%E5%9B%BE-32R.png",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/%E9%A6%96%E9%A1%B5%E4%BA%A7%E5%93%81%E5%9B%BE-32R.png"
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/roboto/v18/KFOmCnqEu92Fr1Mu4mxKKTU1Kg.woff2",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/s/roboto/v18/KFOmCnqEu92Fr1Mu4mxKKTU1Kg.woff2"
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/roboto/v18/KFOmCnqEu92Fr1Mu5mxKKTU1Kvnz.woff2",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/s/roboto/v18/KFOmCnqEu92Fr1Mu5mxKKTU1Kvnz.woff2"
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/roboto/v18/KFOlCnqEu92Fr1MmEU9fBBc4AMP6lQ.woff2",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/s/roboto/v18/KFOlCnqEu92Fr1MmEU9fBBc4AMP6lQ.woff2"
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/revslider/slider-hardware/black-electronics-s-1-bg-opt.jpg",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/revslider/slider-hardware/black-electronics-s-1-bg-opt.jpg"
+  },
+  {
+    "url": "https://goaltek.cn/wp-content/uploads/2023/11/%E4%BA%A7%E5%93%81%E5%88%97%E8%A1%A8%E9%A1%B5-ExMP51R-1.png",
+    "local": "/Users/entayr/goaltek-local/frontend/public/https_/goaltek.cn/wp-content/uploads/2023/11/%E4%BA%A7%E5%93%81%E5%88%97%E8%A1%A8%E9%A1%B5-ExMP51R-1.png"
+  }
+]

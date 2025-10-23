@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Ignore large upstream videos
 public/https_/goaltek.cn/wp-content/uploads/**/*.mp4
+
+# Ignore large upstream videos
+public/https_/goaltek.cn/wp-content/uploads/**/*.mp4

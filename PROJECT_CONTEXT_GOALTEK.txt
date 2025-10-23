@@ -1,0 +1,76 @@
+=== PROJECT: GOALTEK MIRROR ===
+Purpose: Full visual + structural replication of https://goaltek.cn/
+Local environment: /Users/entayr/goaltek-local/frontend
+Framework: Next.js 15.5.4 (Webpack)
+Styling: Tailwind + external CSS (Woodmart theme mirrored from WordPress)
+All assets mirrored under /public/https_/goaltek.cn via HAR sync.
+
+=== ENVIRONMENT & TOOLCHAIN ===
+Node.js: 22.18.0 (via NVM)
+Package manager: npm 10+
+ESLint: v9 (Flat Config, plugins: react, jsx-a11y, tailwindcss)
+Prettier: v3 with Tailwind plugin
+Codex integration: VS Code (Mac & Windows), AI inline assist enabled
+HAR automation: Puppeteer + Axios + Cheerio (for asset scraping)
+Git optional sync: planned with GitHub repo goaltek-local-mirror
+Local dev command: npm run dev -- --port 3000
+Audit tools: scripts/audit-local.mjs, scripts/har-sync.mjs, scripts/fix-missing-assets.mjs
+
+=== STATUS SUMMARY (as of last session) ===
+• Top Bar (телефон/email) — aligned, yellow background (#fdd100), text black.
+✅ Correct font: Lato, 14px, weight 400, line-height 22.4px.
+✅ Phone updated to +7 (911) 927-5420, email to info@goaltek.ru.
+⚠️ Icons LinkedIn/Youtube hidden intentionally for RU version.
+
+• Main Menu — layout aligned horizontally, all items in one line.
+✅ Font: Lato 13px, weight 700, uppercase, color white (#fff).
+⚠️ Contact Us button: not fully styled yet (should be yellow background #fdd100, dark text #333).
+⚠️ Search (лупа) block present but needs proper positioning and size (see original DIV).
+
+• Tiles (Torches/Headlamps/Headtorches/Mobile Lights)
+✅ Hover: scale + yellow text implemented.
+⚠️ Slight mismatch in transition timing vs original.
+
+• Hero Slider — partially visible (stub JS initialized, needs full RevSlider init).
+• Footer — black background, footer-bg-gtk.jpg added, grid layout ok.
+⚠️ Missing image overlay glow and finer typography polish.
+
+=== CURRENT FILES (active paths) ===
+	•	app/layout.tsx → main page structure, includes Header/Footer.
+	•	public/styles/overrides.css → all synchronization rules, pixel-fit packs v2–v3.
+	•	public/scripts/ui-tweaks-2.js → local animation helpers, fade-up effects.
+	•	public/https_/goaltek.cn/… → mirrored assets (133+), from HAR snapshot.
+	•	goaltek.cn.har → baseline HAR for asset sync.
+	•	goaltek.cn2.har → updated HAR for finer matching.
+	•	snapshots/har-assets.json → manifest of mirrored assets.
+
+=== OPEN ISSUES ===
+	1.	elementorFrontendConfig undefined → RevSlider JS incomplete.
+	2.	Header search (лупа) positioning and hover states not pixel-perfect.
+	3.	Contact Us button needs exact font, padding, height (see Safari log).
+	4.	Some font weights (Lato 600/700) missing from mirrored CSS.
+	5.	Hydration warning in Next.js due to mismatched SSR vs client attributes.
+
+=== NEXT STEPS ===
+Step 1️⃣: Integrate “Contact Us” exact style (font-size 13px, weight 600, bg #fdd100, text #333, height 42px).
+Step 2️⃣: Integrate Search block (HTML provided from Safari).
+Step 3️⃣: Re-validate header spacing + logo alignment vs original (Safari model: 1440×105).
+Step 4️⃣: Re-enable proper RevSlider init using public/scripts/init-revslider.js with real rbtools.js + rs6.min.js.
+Step 5️⃣: Polish fonts: preload Lato Regular (400), SemiBold (600), Bold (700).
+
+=== UTILITIES AVAILABLE ===
+	•	scripts/har-sync.mjs → mirrors assets from HAR.
+	•	scripts/update-layout-from-har.mjs → rebuilds / order.
+	•	scripts/audit-local.mjs → Puppeteer audit of missing assets.
+	•	scripts/fix-missing-assets.mjs → patch placeholders.
+
+=== TO CONTINUE IN CODEX ===
+Command example:
+
+Apply exact header typography and “Contact Us” button styles using provided Safari specs. 
+Recheck .whb-general-header and .wd-header-search alignment vs goaltek.cn.
+
+=== CONTACT POINTS ===
+Project owner: Дмитрий Ярунов (entayr)
+Working environment: macOS (primary), Windows 11 (secondary)
+Repository root: /Users/entayr/goaltek-local/frontend

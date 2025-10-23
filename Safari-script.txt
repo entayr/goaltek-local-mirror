@@ -1,0 +1,15 @@
+// Скопировать ключевые “типографика + лейаут” свойства выбранного узла ($0)
+(function dumpComputed(props = [
+  'font-family','font-size','font-weight','line-height','text-transform','letter-spacing',
+  'color','background-color',
+  'display','position','height','min-height','max-height',
+  'align-items','justify-content','gap',
+  'margin-top','margin-right','margin-bottom','margin-left',
+  'padding-top','padding-right','padding-bottom','padding-left'
+]) {
+  const el = $0; // $0 — выделенный в Elements элемент
+  const cs = getComputedStyle(el);
+  const lines = props.map(p => `${p}: ${cs.getPropertyValue(p)};`);
+  copy(lines.join('\n')); // скопирует в буфер обмена
+  console.log(lines.join('\n'));
+})();

@@ -4,9 +4,9 @@ import Link from "next/link";
 
 const CONTACT_LINE = (
   <>
-    Tel: (+86) 0755-21068257{"\u00a0"}Email: {" "}
-    <a className="gt-top-contact__link" href="mailto:info@goaltek.cn">
-      info@goaltek.cn
+    Tel: (+7) 911-9275420{"\u00a0"}Email:{" "}
+    <a className="gt-top-contact__link" href="mailto:info@goaltek.ru">
+      info@goaltek.ru
     </a>
   </>
 );
@@ -67,7 +67,11 @@ export default function Header() {
             <div className="whb-flex-row whb-general-header-inner">
               <div className="whb-column whb-col-left whb-visible-lg">
                 <div className="site-logo">
-                  <Link href="/https_/goaltek.cn/" className="wd-logo wd-main-logo" aria-label="Site logo">
+                  <Link
+                    href="/https_/goaltek.cn/"
+                    className="wd-logo wd-main-logo"
+                    aria-label="Site logo"
+                  >
                     <Image
                       src="/https_/goaltek.cn/wp-content/uploads/2023/10/GTK-logo-黄灯白字-350x1001-1.png"
                       alt="GOALTEK"
@@ -85,7 +89,10 @@ export default function Header() {
                   role="navigation"
                   aria-label="Main navigation"
                 >
-                  <ul id="menu-main-menu" className="menu wd-nav wd-nav-main wd-style-underline wd-gap-m">
+                  <ul
+                    id="menu-main-menu"
+                    className="menu wd-nav wd-nav-main wd-style-underline wd-gap-m"
+                  >
                     <li className="menu-item menu-item-has-children menu-simple-dropdown wd-event-hover item-level-0">
                       <a href="/https_/goaltek.cn/torches/" className="woodmart-nav-link">
                         <span className="nav-link-text">Torches</span>
@@ -223,7 +230,10 @@ export default function Header() {
                     Contact Us
                   </a>
                 </div>
-                <div className="wd-header-search wd-tools-element wd-design-1 wd-style-icon wd-display-full-screen" title="Search">
+                <div
+                  className="wd-header-search wd-tools-element wd-design-1 wd-style-icon wd-display-full-screen"
+                  title="Search"
+                >
                   <a href="#" rel="nofollow" aria-label="Search">
                     <span className="wd-tools-icon" />
                     <span className="wd-tools-text">Search</span>
@@ -241,7 +251,11 @@ export default function Header() {
               </div>
               <div className="whb-column whb-mobile-center whb-hidden-lg">
                 <div className="site-logo">
-                  <Link href="/https_/goaltek.cn/" className="wd-logo wd-main-logo" aria-label="Site logo">
+                  <Link
+                    href="/https_/goaltek.cn/"
+                    className="wd-logo wd-main-logo"
+                    aria-label="Site logo"
+                  >
                     <Image
                       src="/https_/goaltek.cn/wp-content/uploads/2023/10/GTK-logo-黄灯白字-350x1001-1.png"
                       alt="GOALTEK"

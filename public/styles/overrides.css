@@ -16,7 +16,7 @@
 
 /* 2) Главное меню и кнопка Contact Us — всегда в одну строку */
 .whb-general-header .wd-header-nav .wd-nav-main { white-space: nowrap; }
-.whb-general-header .btn { white-space: nowrap; line_height: 44px; }
+.whb-general-header .btn { white-space: nowrap; line-height: 44px; }
 
 /* 3) Правильная вертикальная центровка хедера и логотипа */
 .whb-general-header .whb-general-header-inner { align-items: center; }
@@ -289,3 +289,207 @@ h1,h2,h3,h4,h5,h6{font-family:"Montserrat",sans-serif;font-weight:600;letter-spa
 .menu .btn{white-space:nowrap}
 .wd-header-main-nav{overflow:visible}
 .wd-tools-element.wd-header-search{display:block}
+/* =========================
+   TOP BAR — pixel match (block-level)
+   Source: Safari Computed (user log)
+   ========================= */
+.whb-top-bar {
+  /* фон всей полосы */
+  background-color: #fdd100 !important;
+
+  /* типографика по умолчанию для потомков (наследуется) */
+  font-family: Lato, Arial, Helvetica, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 22.4px !important;
+  color: #000 !important;
+
+  /* высота полосы */
+  height: 25px !important;
+  min-height: 25px !important;
+
+  /* плавность как в теме */
+  transition: background-color .2s ease;
+}
+
+/* Force link color in top bar to match original */
+.whb-top-bar a {
+  color: #000 !important;
+}
+
+/* Снимаем прежние точечные правила на p/span/a, если мы их раньше задавали */
+.whb-top-bar .wd-header-text p,
+.whb-top-bar .wd-header-text span,
+.whb-top-bar .wd-header-text a {
+  /* позволяем наследоваться от .whb-top-bar */
+  font: inherit !important;
+  color: inherit !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+/* Вся внутренняя строка — по центру по вертикали, без «прилипания» кверху */
+.whb-top-bar .container,
+.whb-top-bar .whb-top-bar-inner,
+.whb-top-bar .whb-flex-row {
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important; /* чтобы выровнять контент внутри 25px */
+}
+
+/* Соц-иконки: по центру вертикали, компактный зазор */
+.whb-top-bar .wd-social-icons {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+}
+
+/* Размер кружков/внутренних спанов — ближе к оригиналу */
+.whb-top-bar .wd-social-icons .wd-social-icon,
+.whb-top-bar .wd-social-icons .wd-social-icon .wd-icon {
+  width: 18px !important;
+  height: 18px !important;
+  line-height: 16px !important;
+}
+
+/* На десктопе гарантированно скрыть мобильную дубликат-колонку */
+@media (min-width: 1025px) {
+  .whb-col-mobile.whb-hidden-lg {
+    display: none !important;
+  }
+}
+/* === GT TOPBAR FORCE OVERRIDES (specificity bump) === */
+.whb-top-bar,
+.whb-top-bar .whb-top-bar-inner,
+.whb-top-bar .whb-flex-row {
+  background-color: #fdd100 !important;
+  color: #000 !important;
+}
+
+/* Ensure every text node inside top bar inherits black color */
+.whb-top-bar p,
+.whb-top-bar span,
+.whb-top-bar strong,
+.whb-top-bar a,
+.whb-top-bar a:visited,
+.whb-top-bar a:hover {
+  color: #000 !important;
+  text-decoration: none !important;
+}
+
+/* Social icons: force visible with theme icon-font */
+.whb-top-bar .wd-social-icons { display:flex !important; align-items:center !important; gap:8px; height:100%; }
+.whb-top-bar .wd-social-icon,
+.whb-top-bar .wd-social-icon .wd-icon { display:inline-flex !important; align-items:center; justify-content:center; width:18px !important; height:18px !important; line-height:18px !important; }
+
+/* Icon glyph color in Woodmart font */
+.whb-top-bar .wd-social-icon::before,
+.whb-top-bar .wd-social-icon .wd-icon::before {
+  color:#000 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  font-size:16px !important;
+  content: "" !important; /* keep pseudo visible even if theme expects content from font glyph */
+}
+
+/* Align the whole top bar vertically */
+.whb-top-bar .container { height:25px !important; display:flex !important; align-items:center !important; }/* === GT HEADER PIXEL-FIT v2025-10-23 === */
+/* высота хедера + вертикальная центровка */
+.whb-row.whb-general-header{height:105px!important;min-height:105px!important;background-color:transparent!important}
+.whb-general-header .container,
+.whb-general-header .whb-general-header-inner{height:100%!important;display:flex!important;align-items:center!important}
+
+/* флексы колонок: меню тянется, правый блок фиксированный */
+.whb-col-left{flex:0 0 auto;min-width:0}
+.whb-col-center{flex:1 1 auto;min-width:0;overflow:visible}
+.whb-col-right{flex:0 0 auto;min-width:max-content}
+
+/* меню — одна строка, компактные интервалы */
+.wd-header-main-nav .menu{display:flex;flex-wrap:nowrap;gap:16px;white-space:nowrap}
+
+/* типографика пунктов меню по замеру Safari */
+.wd-header-main-nav .menu>li>a.woodmart-nav-link .nav-link-text{
+  font-family:Lato,Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;
+  font-weight:400!important;
+  line-height:22.4px!important;
+  letter-spacing:normal!important;
+  text-transform:none!important;
+  color:rgba(255,255,255,.8)!important;
+}
+
+/* кнопка Contact Us — не переносить и не наезжать */
+.whb-general-header .btn{white-space:nowrap;line-height:44px;display:inline-flex;align-items:center}
+
+/* поиск (лупа) — видимость и размер иконки как на оригинале */
+.wd-header-search{display:block!important}
+.wd-header-search .wd-tools-text{display:none}
+.wd-header-search .wd-tools-icon{width:18px;height:18px;display:inline-block}
+/* === GT MENU TYPOGRAPHY — Safari-verified v1 === */
+/* Пункты главного меню: точно по измерениям с оригинала */
+.wd-header-main-nav .menu > li > a.woodmart-nav-link .nav-link-text{
+  font-family: Lato, Arial, Helvetica, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 15.6px !important;
+  text-transform: uppercase !important;
+  letter-spacing: normal !important;
+  color: #fff !important;
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+  position: relative !important;
+  display: block !important;
+  min-height: 17px !important;
+}
+/* Меню — остаётся в одну строку */
+.wd-header-main-nav .menu{ display:flex; flex-wrap:nowrap; white-space:nowrap; }
+/* Кнопка Contact Us — без переноса */
+.whb-general-header .btn{ white-space:nowrap; display:inline-flex; align-items:center; }
+/* === GT CONTACT BUTTON — Safari-verified v1 === */
+/* Точная типографика и размеры по Safari для шапки */
+.whb-general-header a.btn.btn-style-default.btn-shape-round.btn-size-default{
+  /* типографика */
+  font-family: Lato, Arial, Helvetica, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 15.6px !important;
+  text-transform: uppercase !important;
+  letter-spacing: normal !important;
+  color: #333 !important;
+
+  /* коробка/геометрия */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 5px 20px !important;
+
+  background-color: #FDD100 !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+
+  white-space: nowrap !important; /* не переносить */
+  position: relative;
+}
+
+/* Hover — как на оригинале: инверсия на белый */
+.whb-general-header a.btn.btn-style-default.btn-shape-round.btn-size-default:hover{
+  background-color: #fff !important;
+  color: #000 !important;
+  border-color: #fff !important;
+}
+
+/* Небольшой зазор слева от меню, чтобы не «наезжала» */
+.whb-general-header .whb-col-right .wd-button-wrapper{
+  margin-left: 12px;
+}
+
+/* Не даём кнопке съезжать на вторую строку */
+.whb-general-header .whb-col-right{
+  display:flex; align-items:center; gap:12px; flex:0 0 auto; min-width:max-content;
+}

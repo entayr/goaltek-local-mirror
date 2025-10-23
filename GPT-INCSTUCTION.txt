@@ -1,0 +1,36 @@
+[БЛОК] Короткое имя (например: Top bar, Main menu, Hero, Tiles row, Yellow CTA, Footer)
+
+[URL и ширина] URL страницы + текущее значение window.innerWidth (в консоли введи: window.innerWidth → пришли число)
+
+[DOM] Внутренний HTML узла (outerHTML или верх 3–8 строк), класс(ы), родительский контейнер:
+- CSS-селектор блока (например: .whb-row.whb-top-bar)
+- Родитель: .whb-main-header .container
+
+[BOX MODEL] Размер и отступы из панели Layout/Box Model (что видишь в инспекторе):
+- Content: W×H (например: 1440×25)
+- Padding / Border / Margin (каждая сторона, если не 0)
+
+[COMPUTED (типографика)] (из вкладки Computed → фильтр “font”):
+- font-family: …
+- font-size / line-height / font-weight / letter-spacing / text-transform
+- color: …
+
+[COMPUTED (layout)] (ключевые значения):
+- display / position
+- flex | grid: (justify-content, align-items, gap, flex-wrap, etc.)
+- background: color / image URL (если есть)
+- box-shadow / border / border-radius (если есть)
+- transform / transition / animation (если есть)
+- псевдоэлементы ::before/::after (есть? что делают?)
+
+[MATCHED RULES] Первые 3–5 срабатывающих правил сверху (строго как в инспекторе):
+1) Селектор + файл + строка (напр. `.wd-nav-main …` — `/wp-content/themes/woodmart/css/parts/navigation.min.css:253`)
+2) …
+3) …
+
+[FONTS] Вкладка «Сеть» (Network) или панель шрифтов (если есть): какие woff/woff2 реально грузятся для этого блока (имена файлов/пути).
+
+[INTERACTIVITY] Если есть ховер/клик-эффект:
+- Что меняется (увеличение, цвет, подложка)?
+- Какой класс/селектор задействован (из Matched Rules при наведении)?
+- Есть ли JS-инициализация (в Console видно ошибки? в Network — файлы типа rs6.min.js/elementor…?)
